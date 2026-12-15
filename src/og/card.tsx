@@ -2,7 +2,7 @@
 // Rendered by next/og (Satori): flexbox only, inline styles, every element
 // with more than one child needs display: flex.
 import { type Canon, type TranslationId, type XRef, formatRange, fromIndex } from "@/lib/bible";
-import { paper, spanColor } from "@/lib/palette";
+import { paper, reach as reachOf, spanColor } from "@/lib/palette";
 import { type PaletteColors, TEXT_MIX } from "@/lib/settingsConfig";
 import { FORMATS, type Format } from "@/lib/shareUrl";
 import { SITE_HOST, SITE_NAME, TAGLINE } from "@/lib/site";
@@ -87,7 +87,7 @@ export async function pairCard(
     passageText(canon, translation, from, to, origin).then((t) => clip(t, SCALE[format].chars));
   const [left, right] = format === "wide" ? ["", ""] : await Promise.all([text(a, a), text(b, bEnd)]);
   return {
-    arcColor: (light: boolean) => spanColor(Math.sqrt(Math.abs(b - a) / canon.total), light),
+    arcColor: (light: boolean) => spanColor(reachOf(a, b, canon.total), light),
     kicker: "Cross-reference",
     color: link,
     title: `${formatRange(canon, a, a)} · ${formatRange(canon, b, bEnd)}`,
@@ -156,12 +156,12 @@ function ArcBand({
     ? []
     : reach
       ? // Longest first, so the short ones stay readable on top.
-        [...reach].sort((p, q) => Math.abs(q - from) - Math.abs(p - from)).map((to) => ({ to, c: spanColor(Math.sqrt(Math.abs(to - from) / arcs.total), light) }))
+        [...reach].sort((p, q) => Math.abs(q - from) - Math.abs(p - from)).map((to) => ({ to, c: spanColor(reachOf(from, to, arcs.total), light) }))
       : [{ to: highlight[1], c: color ?? fg ?? "#fff" }];
   return (
     <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
       {arcs.arcs.map(([a, b], i) => (
-        <path key={i} d={d(a, b)} fill="none" stroke={spanColor(Math.sqrt(Math.abs(b - a) / arcs.total), light, alpha)} strokeWidth={1.2} />
+        <path key={i} d={d(a, b)} fill="none" stroke={spanColor(reachOf(a, b, arcs.total), light, alpha)} strokeWidth={1.2} />
       ))}
       {lines.map(({ to, c }, i) => [
         <path key={`l${i}`} d={d(from, to)} fill="none" stroke={c} strokeWidth={4 * k} strokeLinecap="round" />,

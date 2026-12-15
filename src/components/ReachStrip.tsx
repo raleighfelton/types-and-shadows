@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import type { Canon } from "@/lib/bible";
 import { prep } from "@/lib/canvas";
-import type { Colors } from "@/lib/palette";
+import { type Colors, reach } from "@/lib/palette";
 import { useElementSize } from "@/lib/useElementSize";
 
 /**
@@ -62,7 +62,7 @@ export default function ReachStrip({
         const tx = x(t);
         const r = Math.abs(tx - ox) / 2;
         const top = Math.max(7, Math.min(base - 8, r * 0.9 + 5));
-        const s = Math.sqrt(Math.abs(t - origin) / canon.total);
+        const s = reach(origin, t, canon.total);
         const dim = highlight !== null && !on;
         ctx.strokeStyle = on ? C.link : C.span(s, dim ? 0.3 : 0.95);
         ctx.lineWidth = on ? 2.8 : 1.9;

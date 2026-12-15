@@ -5,18 +5,8 @@ import { ArcGL, MAX_DPR } from "@/lib/arcGL";
 import { type Mode, filterArcs } from "@/lib/arcs";
 import { type Canon, type XRef, formatRange, fromIndex } from "@/lib/bible";
 import { dot, haloText, prep, strokeLink } from "@/lib/canvas";
-import {
-  HOVER_FONT,
-  computeLabels,
-  computeLayout,
-  drawBase,
-  drawTypeArcs,
-  fieldAlpha,
-  mapGeometry,
-  SELECTED_FADE,
-  typeInk,
-} from "@/lib/mapDraw";
-import { type Theme, colorsFor } from "@/lib/palette";
+import { computeLabels, computeLayout, drawBase, drawTypeArcs, fieldAlpha, litBookLabel, mapGeometry, SELECTED_FADE, typeInk } from "@/lib/mapDraw";
+import { type Theme, colorsFor, reach } from "@/lib/palette";
 import type { PaletteId } from "@/lib/settingsConfig";
 import { type Entry, type ThemeId, type TypeArc, entryTip } from "@/lib/typology";
 import { useElementSize } from "@/lib/useElementSize";
@@ -109,25 +99,48 @@ export default function ArcCanvas(props: Props) {
     };
   }, []);
 
-  const alpha = fieldAlpha(mode, C, size.w, {
-    quiet: focusVerse !== null || hover?.kind === "chapter",
-    selected: link !== null || focusVerse !== null,
-    compact,
-  });
+  // With a verse selected the map shows that verse's reach: the field falls
+  // back to almost nothing and the book row fades, so the books it lands in
+  // can be lit. (The small strip on a verse's page has no book row.)
+  const selected = focusVerse !== null;
+  const focused = selected && !compact;
+  const FOCUS_BASE_OPACITY = 0.35;
+  const FADE_MS = 300;
+  const alpha = fieldAlpha(mode, C, size.w, { quiet: selected || hover?.kind === "chapter", selected, compact });
 
   useEffect(() => {
     renderer.current?.setArcs(filtered.gpu);
   }, [filtered]);
 
-  // Draw the field (with a one-time bloom on first load).
+  // Draw the field (with a one-time bloom on first load). When a verse is
+  // selected or cleared, the field fades to its new strength over FADE_MS.
+  const drawn = useRef({ alpha, selected });
   useEffect(() => {
     const r = renderer.current;
     if (!r || !size.w) return;
     const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
+    const from = drawn.current;
     if (revealed.current >= 1) {
-      r.draw(layout, dpr, alpha, C.bg, C.light);
-      return;
+      if (from.selected === selected || from.alpha === alpha) {
+        drawn.current = { alpha, selected };
+        r.draw(layout, dpr, alpha, C.bg, C.light);
+        return;
+      }
+      let fade = 0;
+      const t0 = performance.now();
+      const start = from.alpha;
+      const tick = (now: number) => {
+        const p = Math.min(1, (now - t0) / FADE_MS);
+        const a = start + (alpha - start) * p;
+        // Interrupted mid-fade, the next one picks up from where this got to.
+        drawn.current = p < 1 ? { alpha: a, selected: !selected } : { alpha, selected };
+        r.draw(layout, dpr, a, C.bg, C.light);
+        if (p < 1) fade = requestAnimationFrame(tick);
+      };
+      fade = requestAnimationFrame(tick);
+      return () => cancelAnimationFrame(fade);
     }
+    drawn.current = { alpha, selected };
     let raf = 0;
     const t0 = performance.now() - revealed.current * REVEAL_MS;
     const step = (now: number) => {
@@ -139,7 +152,7 @@ export default function ArcCanvas(props: Props) {
     };
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
-  }, [layout, size.w, filtered, alpha, C]);
+  }, [layout, size.w, filtered, alpha, C, selected]);
 
   // Base layer: chapter bars and book labels.
   useEffect(() => {
@@ -163,9 +176,8 @@ export default function ArcCanvas(props: Props) {
 
     if (mode === "types") {
       const hot = hover?.kind === "entry" ? hover.entry : focusEntry;
-      // With a verse or connection selected, the types step back so it reads clearly.
-      const selected = hot === null && (link !== null || focusVerse !== null);
-      drawTypeArcs(ctx, canon, layout, typeArcs, entries, C, { themeFilter, hot, fade: selected ? SELECTED_FADE : 1 });
+      // With a verse selected, the types step back so its connections read clearly.
+      drawTypeArcs(ctx, canon, layout, typeArcs, entries, C, { themeFilter, hot, fade: selected && hot === null ? SELECTED_FADE : 1 });
       if (hot !== null) {
         const e = entries[hot];
         ctx.strokeStyle = typeInk(C, e);
@@ -197,20 +209,28 @@ export default function ArcCanvas(props: Props) {
 
     if (focusVerse !== null && focusXrefs) {
       // The selected verse's connections, drawn as on its link preview and its
-      // reach strip: every one of them (whatever the votes filter says), a solid
-      // line in the rainbow color of its reach, with a dot where it lands.
+      // reach strip: every one of them (the vote slider is for the field), a
+      // solid line in the rainbow color of its reach, with a dot where it lands.
       // With one of them picked, the rest step back.
-      const shown = [...focusXrefs].sort((p, q) => Math.abs(q[0] - focusVerse) - Math.abs(p[0] - focusVerse)); // longest first
-      for (const [to] of shown) {
-        const color = C.span(Math.sqrt(Math.abs(to - focusVerse) / total));
+      const k = compact ? 2 / 3 : 1;
+      const byLength = [...focusXrefs].sort((p, q) => Math.abs(q[0] - focusVerse) - Math.abs(p[0] - focusVerse)); // longest first
+      for (const [to] of byLength) {
+        const color = C.span(reach(focusVerse, to, total));
         ctx.strokeStyle = color;
         ctx.globalAlpha = link ? 0.3 : 1;
-        ctx.lineWidth = link ? 1.3 : 2.6;
+        ctx.lineWidth = (link ? 1.3 : 2.6) * k;
         arc(focusVerse, to);
-        dot(ctx, xOf(to), baseY, color, link ? 2.2 : 3.6);
+        dot(ctx, xOf(to), baseY, color, (link ? 2.2 : 3.6) * k);
       }
       ctx.globalAlpha = 1;
-      dot(ctx, xOf(focusVerse), baseY, `rgb(${C.fg})`, 5);
+      dot(ctx, xOf(focusVerse), baseY, `rgb(${C.fg})`, 5 * k);
+      // The books the arcs land in, lit against the faded row: the verse's own
+      // book first, then in the readers' ranking. Where names would collide
+      // (the short letters sit close together), the higher-ranked one stays.
+      const home = canon.verseBook[focusVerse];
+      const taken: [number, number][] = [];
+      litBookLabel(ctx, labels, home, `rgb(${C.fg})`, C, taken);
+      for (const b of new Set(focusXrefs.map(([to]) => canon.verseBook[to]))) if (b !== home) litBookLabel(ctx, labels, b, C.link, C, taken);
     }
 
     if (link) {
@@ -246,16 +266,9 @@ export default function ArcCanvas(props: Props) {
       ctx.globalAlpha = 0.9;
       ctx.fillStyle = C.link;
       ctx.fillRect(x1, baseY - 1, Math.max(2, x2 - x1), 2);
-      const L = labels.books[hover.book];
-      if (L) {
-        // Named or not, the hovered book's name shows in its place.
-        ctx.globalAlpha = 1;
-        ctx.font = `${HOVER_FONT} ${C.serif}`;
-        ctx.textAlign = "center";
-        ctx.textBaseline = "top";
-        // A wide halo clears the neighboring ticks under the name.
-        haloText(ctx, L.name, L.hoverX, labels.y, C.link, C, 8);
-      }
+      // Named or not, the hovered book's name shows in its place.
+      ctx.globalAlpha = 1;
+      litBookLabel(ctx, labels, hover.book, C.link, C);
     }
 
     if (hover?.kind === "chapter") {
@@ -266,7 +279,7 @@ export default function ArcCanvas(props: Props) {
       ctx.fillRect(Math.round(xOf((start + end - 1) / 2)), baseY - 10, 1, 10);
     }
     ctx.globalAlpha = 1;
-  }, [layout, size, mode, hover, typeArcs, entries, themeFilter, focusVerse, focusXrefs, focusEntry, filtered, arcs, link, canon, C, minVotes, labels]);
+  }, [layout, size, mode, hover, typeArcs, entries, themeFilter, focusVerse, focusXrefs, focusEntry, filtered, arcs, link, canon, C, labels, focused, compact, total]);
 
   // ---- interaction --------------------------------------------------------
   const pending = useRef<number>(0);
@@ -312,6 +325,8 @@ export default function ArcCanvas(props: Props) {
       }
       return best >= 0 ? { kind: "entry", entry: best } : null;
     }
+    // The field is only a ghost while a verse is selected; nothing up here to hit.
+    if (focused) return null;
     // Field arcs: favor well-attested ones when several are close. Arcs are
     // sorted short → long, so skip every arc too short to reach this height.
     const { keep } = filtered;
@@ -376,7 +391,11 @@ export default function ArcCanvas(props: Props) {
       onClick={onClick}
     >
       <canvas ref={glRef} className="absolute inset-0 h-full w-full" />
-      <canvas ref={baseRef} className="absolute inset-0 h-full w-full" />
+      <canvas
+        ref={baseRef}
+        className="absolute inset-0 h-full w-full transition-opacity duration-300"
+        style={{ opacity: focused ? FOCUS_BASE_OPACITY : 1 }}
+      />
       <canvas ref={overRef} className="absolute inset-0 h-full w-full" />
       {glError && (
         <p className="absolute inset-x-0 top-1/3 text-center text-soft italic">

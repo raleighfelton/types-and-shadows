@@ -2,6 +2,7 @@
 // and the downloadable poster. Everything here works in layout units; the
 // caller scales the context for the device or print resolution.
 import type { ArcLayout } from "./arcGL";
+import { haloText } from "./canvas";
 import { type Canon, SECTIONS } from "./bible";
 import type { Colors } from "./palette";
 import { type Entry, type ThemeId, type TypeArc, THEMES } from "./typology";
@@ -189,6 +190,25 @@ export function drawBase(ctx: CanvasRenderingContext2D, canon: Canon, layout: Ma
   ctx.fillText("← Old Testament", ntX - 10, labels.testamentY);
   ctx.textAlign = "left";
   ctx.fillText("New Testament →", ntX + 10, labels.testamentY);
+}
+
+/**
+ * A book's name lit in its place, with a wide halo clearing the ticks around it.
+ * Given `taken` (the spans of names already lit), a name that would run into
+ * one of them is left out, and the spans it does draw are added.
+ */
+export function litBookLabel(ctx: CanvasRenderingContext2D, labels: MapLabels, book: number, fill: string, C: Colors, taken?: [number, number][]) {
+  const L = labels.books[book];
+  if (!L) return;
+  ctx.font = `${HOVER_FONT} ${C.serif}`;
+  if (taken) {
+    const half = ctx.measureText(L.name).width / 2 + 5;
+    if (taken.some(([l, r]) => L.hoverX - half < r && L.hoverX + half > l)) return;
+    taken.push([L.hoverX - half, L.hoverX + half]);
+  }
+  ctx.textAlign = "center";
+  ctx.textBaseline = "top";
+  haloText(ctx, L.name, L.hoverX, labels.y, fill, C, 8);
 }
 
 /** How far the type arcs step back while a verse or connection is selected. */
