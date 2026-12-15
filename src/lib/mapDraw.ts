@@ -192,17 +192,29 @@ export function drawBase(ctx: CanvasRenderingContext2D, canon: Canon, layout: Ma
   ctx.fillText("New Testament →", ntX + 10, labels.testamentY);
 }
 
-/** A book's name lit in its place, with a wide halo clearing the ticks around it. */
-export function litBookLabel(ctx: CanvasRenderingContext2D, labels: MapLabels, book: number, fill: string, C: Colors) {
+/**
+ * A book's name lit in its place, with a wide halo clearing the ticks around it.
+ * Given `taken` (the spans of names already lit), a name that would run into
+ * one of them is left out, and the spans it does draw are added.
+ */
+export function litBookLabel(ctx: CanvasRenderingContext2D, labels: MapLabels, book: number, fill: string, C: Colors, taken?: [number, number][]) {
   const L = labels.books[book];
   if (!L) return;
   ctx.font = `${HOVER_FONT} ${C.serif}`;
+  if (taken) {
+    const half = ctx.measureText(L.name).width / 2 + 5;
+    if (taken.some(([l, r]) => L.hoverX - half < r && L.hoverX + half > l)) return;
+    taken.push([L.hoverX - half, L.hoverX + half]);
+  }
   ctx.textAlign = "center";
   ctx.textBaseline = "top";
   haloText(ctx, L.name, L.hoverX, labels.y, fill, C, 8);
 }
 
-/** The curated type arcs in their theme colors; others dim when one is `hot`. */
+/** How far the type arcs step back while a verse or connection is selected. */
+export const SELECTED_FADE = 0.07;
+
+/** The curated type arcs in their theme colors; others dim when one is `hot`, and all step back by `fade`. */
 export function drawTypeArcs(
   ctx: CanvasRenderingContext2D,
   canon: Canon,
@@ -210,15 +222,15 @@ export function drawTypeArcs(
   typeArcs: TypeArc[],
   entries: Entry[],
   C: Colors,
-  { themeFilter = null, hot = null, weight = 1, dimAll = false }: { themeFilter?: ThemeId | null; hot?: number | null; weight?: number; dimAll?: boolean } = {},
+  { themeFilter = null, hot = null, weight = 1, fade = 1 }: { themeFilter?: ThemeId | null; hot?: number | null; weight?: number; fade?: number } = {},
 ) {
   const { trace } = mapGeometry(canon, layout);
   ctx.shadowBlur = 0;
   for (const t of typeArcs) {
     const e = entries[t.entry];
-    const dim = dimAll || (themeFilter && e.theme !== themeFilter) || (hot !== null && hot !== t.entry);
+    const dim = (themeFilter && e.theme !== themeFilter) || (hot !== null && hot !== t.entry);
     ctx.strokeStyle = typeInk(C, e);
-    ctx.globalAlpha = dim ? DIM_ALPHA : t.primary ? 0.95 : 0.5;
+    ctx.globalAlpha = (dim ? DIM_ALPHA : t.primary ? 0.95 : 0.5) * fade;
     ctx.lineWidth = (t.primary ? 1.4 : 0.9) * weight;
     ctx.beginPath();
     trace(ctx, t.a, t.b);
@@ -228,9 +240,23 @@ export function drawTypeArcs(
 }
 
 /** Field brightness: types mode keeps the rainbow faint behind the colored arcs. */
-export function fieldAlpha(mode: "all" | "types", C: Colors, width: number, { quiet = false, compact = false } = {}) {
+export function fieldAlpha(mode: "all" | "types", C: Colors, width: number, { quiet = false, selected = false, compact = false } = {}) {
   return (
-    (mode === "types" ? (C.light ? 0.0035 : 0.006) : quiet ? 0.01 : 0.022) *
+    // With a verse or connection selected, the whole field falls back to almost nothing.
+    // (On paper the lines layer instead of adding light, so they need far less ink to fade.)
+    (selected
+      ? C.light
+        ? 0.0008
+        : mode === "types"
+          ? 0.0012
+          : 0.0022
+      : mode === "types"
+        ? C.light
+          ? 0.0035
+          : 0.006
+        : quiet
+          ? 0.01
+          : 0.022) *
     // Narrow screens pack the same arcs into far fewer pixels.
     Math.min(1, Math.max(0.15, Math.pow(width / 1000, 1.5))) *
     // The small strip is quieter on paper (light's gain overshoots there).
