@@ -24,6 +24,7 @@ import BookPicker from "./BookPicker";
 import BookView from "./BookView";
 import { AppButton, Credit, DownloadMapButton, ModeTabs, PassageSearch, VoteFilter } from "./Controls";
 import AppSheet from "./AppSheet";
+import Welcome, { WELCOME_KEY } from "./Welcome";
 import PosterSheet from "./PosterSheet";
 import ReachStrip from "./ReachStrip";
 import MobileShell, { type Tab } from "./MobileShell";
@@ -41,6 +42,7 @@ export default function Explorer() {
   const [mode, setMode] = useState<Mode>("types");
   const [posterOpen, setPosterOpen] = useState(false);
   const [appOpen, setAppOpen] = useState(false);
+  const [welcomeOpen, setWelcomeOpen] = useState(false);
   const [translation, setTranslation] = useState<TranslationId>("KJV");
   const [voteStep, setVoteStep] = useState(3);
   const [themeFilter, setThemeFilter] = useState<ThemeId | null>(null);
@@ -64,6 +66,8 @@ export default function Explorer() {
     loadArcs().then(setArcs);
     const saved = localStorage.getItem("translation");
     if (TRANSLATIONS.some((t) => t.id === saved && t.available)) setTranslation(saved as TranslationId);
+    // First visit to the front door (not a link into a verse or type): the welcome, once.
+    if (!localStorage.getItem(WELCOME_KEY) && !location.hash) setWelcomeOpen(true);
   }, []);
 
   const entries: Entry[] = useMemo(() => (canon ? resolveEntries(canon) : []), [canon]);
@@ -235,12 +239,29 @@ export default function Explorer() {
 
   const appSheet = appOpen && <AppSheet onClose={() => setAppOpen(false)} />;
 
+  const welcome = welcomeOpen && canon && entries.length > 0 && (
+    <Welcome
+      entries={entries}
+      onOpenEntry={openEntry}
+      onTypes={() => {
+        changeMode("types");
+        openEntry(null);
+      }}
+      onMap={() => {
+        changeMode("all");
+        setTab("map");
+      }}
+      onClose={() => setWelcomeOpen(false)}
+    />
+  );
+
   if (isMobile === null || (isMobile && !canon)) return <main className="h-dvh bg-ink" />;
   if (isMobile && canon) {
     return (
       <>
         {posterSheet}
         {appSheet}
+        {welcome}
         <MobileShell
           theme={reading.theme}
           palette={reading.settings.palette}
@@ -290,6 +311,7 @@ export default function Explorer() {
     <main className="flex h-dvh w-full flex-col overflow-hidden bg-ink text-parchment md:flex-row">
       {posterSheet}
       {appSheet}
+      {welcome}
       <div className="relative min-w-0 flex-1">
         {canon && book !== null && (
           <BookView

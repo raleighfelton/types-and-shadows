@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Short viewports (landscape phones, small laptops): sheets drop what they can. */
+@custom-variant short (@media (max-height: 720px));
 
 /* Vellum & Lapis. Ultramarine was the precious blue of illuminated manuscripts. */
 @theme {
