@@ -34,6 +34,7 @@ export const TRANSLATIONS = [
   { id: "ASV", name: "American Standard Version", note: "1901 · public domain", available: true },
   { id: "YLT", name: "Young's Literal Translation", note: "1898 · word for word", available: true },
   { id: "Darby", name: "Darby Translation", note: "1890 · public domain", available: true },
+  { id: "NET", name: "NET Bible", note: "2019 · Biblical Studies Press, by permission", available: true },
   { id: "NHEB", name: "New Heart English Bible", note: "Modern · public domain", available: true },
   { id: "LEB", name: "Lexham English Bible", note: "2012 · Logos, free to share", available: true },
   { id: "Geneva1599", label: "Geneva", name: "Geneva Bible", note: "1599 · the Pilgrims' Bible", available: true },

@@ -18,7 +18,11 @@ const OUT = `${FINAL}.partial`;
 const TRANSLATIONS = ["BSB", "KJV", "ASV", "YLT", "Darby"];
 // Offered as downloads: aligned to the KJV skeleton (an extra verse folds into
 // the one before it; a missing one is left empty).
-const DOWNLOADS = ["NHEB", "LEB", "Geneva1599", "Webster", "Rotherham", "BBE"];
+const DOWNLOADS = ["NET", "NHEB", "LEB", "Geneva1599", "Webster", "Rotherham", "BBE"];
+// The NET Bible is used by permission of Biblical Studies Press and is not
+// in the public repo: the build fetches it from a private URL, or from
+// bible.org's API (scripts/fetch-net.mjs) when that is not set.
+const NET_SOURCE_URL = process.env.NET_SOURCE_URL;
 const TEXT_URL = (t) =>
   `https://raw.githubusercontent.com/scrollmapper/bible_databases/master/formats/json/${t}.json`;
 const XREF_URL = "https://a.openbible.info/data/cross-references.zip";
@@ -62,7 +66,10 @@ mkdirSync(OUT, { recursive: true });
 const texts = {};
 for (const t of [...TRANSLATIONS, ...DOWNLOADS]) {
   const file = join(CACHE, `${t}.json`);
-  await download(TEXT_URL(t), file);
+  if (t === "NET") {
+    if (NET_SOURCE_URL) await download(NET_SOURCE_URL, file);
+    else if (!existsSync(file)) execFileSync("node", [join(ROOT, "scripts", "fetch-net.mjs")], { stdio: "inherit" });
+  } else await download(TEXT_URL(t), file);
   texts[t] = JSON.parse(readFileSync(file, "utf8")).books;
   if (texts[t].length !== 66) throw new Error(`${t}: expected 66 books`);
 }

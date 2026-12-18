@@ -403,7 +403,11 @@ export default function Explorer() {
           <a className="quiet-link" href="https://www.openbible.info/labs/cross-references/" target="_blank" rel="noopener noreferrer">
             OpenBible.info
           </a>{" "}
-          (CC BY) · Scripture texts in the public domain
+          (CC BY) · Scripture texts in the public domain, or used by permission:{" "}
+          <a className="quiet-link" href="https://netbible.org" target="_blank" rel="noopener noreferrer">
+            NET Bible®
+          </a>{" "}
+          © Biblical Studies Press
         </p>
       </div>
 
