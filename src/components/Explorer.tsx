@@ -398,7 +398,7 @@ export default function Explorer() {
         <p className="pointer-events-auto absolute bottom-4 right-[3vw] hidden text-meta italic text-muted md:block">
           <Credit withSource />
         </p>
-        <p className="pointer-events-auto absolute bottom-4 left-[3vw] hidden text-meta italic text-muted md:block">
+        <p className="pointer-events-auto absolute bottom-4 left-[3vw] hidden max-w-[62%] text-meta italic leading-snug text-muted md:block">
           Cross-references{" "}
           <a className="quiet-link" href="https://www.openbible.info/labs/cross-references/" target="_blank" rel="noopener noreferrer">
             OpenBible.info

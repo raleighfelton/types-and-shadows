@@ -2,8 +2,9 @@
 
 import { useEffect } from "react";
 import { track } from "@/lib/analytics";
+import { APP_LIVE, APP_STORE_URL } from "@/lib/site";
 import { type Entry, THEMES } from "@/lib/typology";
-import { Sheet } from "./Controls";
+import { Icon, Sheet } from "./Controls";
 
 // Shown once, on a first visit: what the types are, and four to start with.
 // Closing it in any way (a choice, ×, the backdrop, Escape) means it never
@@ -96,6 +97,21 @@ export default function Welcome({
             Explore the map
           </button>
         </div>
+
+        {APP_LIVE && (
+          <a
+            href={APP_STORE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => finish("app")}
+            className="group flex items-center gap-2.5 text-[14px] text-soft transition-colors hover:text-parchment"
+          >
+            <Icon name="phone" />
+            <span>
+              Also free for iPhone and iPad. <span className="smallcaps text-meta text-gold group-hover:text-parchment">Get the app →</span>
+            </span>
+          </a>
+        )}
       </div>
     </Sheet>
   );
