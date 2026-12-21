@@ -15,7 +15,7 @@ import {
 } from "@/lib/bible";
 import { colorsFor } from "@/lib/palette";
 import { useReadingSettings } from "@/lib/settings";
-import { type Entry, type ThemeId, resolveEntries, typeArcs as buildTypeArcs } from "@/lib/typology";
+import { type Collection, type Entry, type ThemeId, resolveEntries, resolveProphecies, typeArcs as buildTypeArcs } from "@/lib/typology";
 import { useHistoryEntry } from "@/lib/useHistoryEntry";
 import { track } from "@/lib/analytics";
 import { useMediaQuery } from "@/lib/useMediaQuery";
@@ -34,7 +34,7 @@ import ReadingSettings from "./ReadingSettings";
 import TranslationPicker from "./TranslationPicker";
 import { TypeEntry, TypeIndex } from "./TypePanel";
 
-type Panel = { kind: "reader"; at: number } | { kind: "entry"; i: number } | { kind: "index" } | null;
+type Panel = { kind: "reader"; at: number } | { kind: "entry"; i: number } | { kind: "prophecy"; i: number } | { kind: "index" } | null;
 
 export default function Explorer() {
   const [canon, setCanon] = useState<Canon | null>(null);
@@ -60,6 +60,13 @@ export default function Explorer() {
   // On phones, Read and Types are separate tabs, so each remembers its place.
   const [lastReader, setLastReader] = useState<number | null>(null);
   const [entryView, setEntryView] = useState<number | null>(null);
+  const [prophecyView, setProphecyView] = useState<number | null>(null);
+  // Which collection the index shows.
+  const [collection, setCollectionState] = useState<Collection>("types");
+  const setCollection = useCallback((c: Collection) => {
+    setCollectionState(c);
+    setThemeFilter(null);
+  }, []);
 
   useEffect(() => {
     loadCanon().then(setCanon);
@@ -72,6 +79,7 @@ export default function Explorer() {
 
   const entries: Entry[] = useMemo(() => (canon ? resolveEntries(canon) : []), [canon]);
   const typeArcs = useMemo(() => buildTypeArcs(entries), [entries]);
+  const prophecies: Entry[] = useMemo(() => (canon ? resolveProphecies(canon) : []), [canon]);
 
   // Load cross-references for the focused verse.
   useEffect(() => {
@@ -123,11 +131,31 @@ export default function Explorer() {
       setFocus(null);
       setPanel(i === null ? { kind: "index" } : { kind: "entry", i });
       setEntryView(i);
-      if (i !== null) setMode("types");
+      setProphecyView(null);
+      if (i !== null) {
+        setMode("types");
+        setCollection("types");
+        track("type_opened", { index: i });
+      }
       setTab("types");
-      if (i !== null) track("type_opened", { index: i });
     },
-    [setFocus],
+    [setFocus, setCollection],
+  );
+
+  const openProphecy = useCallback(
+    (i: number | null) => {
+      setFocus(null);
+      setPanel(i === null ? { kind: "index" } : { kind: "prophecy", i });
+      setProphecyView(i);
+      setEntryView(null);
+      if (i !== null) {
+        setMode("types");
+        setCollection("prophecies");
+        track("prophecy_opened", { index: i });
+      }
+      setTab("types");
+    },
+    [setFocus, setCollection],
   );
 
   const exploreBook = useCallback((b: number | null) => {
@@ -144,6 +172,11 @@ export default function Explorer() {
         if (part.startsWith("type/")) {
           const i = entries.findIndex((e) => e.id === part.slice(5));
           if (i >= 0) openEntry(i);
+          continue;
+        }
+        if (part.startsWith("prophecy/")) {
+          const i = prophecies.findIndex((e) => e.id === part.slice(9));
+          if (i >= 0) openProphecy(i);
           continue;
         }
         if (part.startsWith("book/")) {
@@ -167,7 +200,7 @@ export default function Explorer() {
     apply();
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
-  }, [canon, entries, openEntry, openVerse, openChapter, exploreBook]);
+  }, [canon, entries, prophecies, openEntry, openProphecy, openVerse, openChapter, exploreBook]);
 
   const writeHash = useRef(() => {});
   writeHash.current = () => {
@@ -175,6 +208,7 @@ export default function Explorer() {
     const parts: string[] = [];
     if (book !== null) parts.push(`book/${canon.books[book].osis}`);
     if (panel?.kind === "entry") parts.push(`type/${entries[panel.i].id}`);
+    else if (panel?.kind === "prophecy") parts.push(`prophecy/${prophecies[panel.i].id}`);
     else if (panel?.kind === "reader") {
       const r = fromIndex(canon, focus ?? panel.at);
       parts.push(`${canon.books[r.book].osis}.${r.chapter}${focus !== null ? `.${r.verse}` : ""}`);
@@ -183,7 +217,7 @@ export default function Explorer() {
     const current = parts.length ? location.hash : location.pathname + location.hash;
     if (current !== url || !history.state?.app) history.replaceState({ ...history.state, app: true }, "", url);
   };
-  useEffect(() => writeHash.current(), [canon, panel, focus, entries, book]);
+  useEffect(() => writeHash.current(), [canon, panel, focus, entries, prophecies, book]);
   // After any back or forward, the URL follows the current state.
   useEffect(() => {
     const onPop = () => writeHash.current();
@@ -275,6 +309,9 @@ export default function Explorer() {
           canon={canon}
           arcs={arcs}
           entries={entries}
+          prophecies={prophecies}
+          collection={collection}
+          onCollection={setCollection}
           typeArcs={typeArcs}
           tab={tab}
           onTab={setTab}
@@ -297,6 +334,8 @@ export default function Explorer() {
           onPin={setPinned}
           readerAt={lastReader !== null ? fromIndex(canon, lastReader) : null}
           entryView={entryView}
+          prophecyView={prophecyView}
+          onOpenProphecy={openProphecy}
           onOpenVerse={openVerse}
           onOpenChapter={openChapter}
           onOpenEntry={openEntry}
@@ -433,9 +472,11 @@ export default function Explorer() {
               focus={focus}
               xrefs={focusXrefs}
               entries={entries}
+              prophecies={prophecies}
               onFocus={setFocus}
               onGo={openVerse}
               onOpenEntry={openEntry}
+              onOpenProphecy={openProphecy}
               selected={pinned}
               onSelect={setPinned}
               onPreview={setPreview}
@@ -466,8 +507,29 @@ export default function Explorer() {
               onRead={openVerse}
             />
           )}
+          {panel.kind === "prophecy" && (
+            <TypeEntry
+              canon={canon}
+              translation={translation}
+              entries={prophecies}
+              index={panel.i}
+              onOpenEntry={openProphecy}
+              onRead={openVerse}
+            />
+          )}
           {panel.kind === "index" && (
-            <TypeIndex canon={canon} translation={translation} entries={entries} themeFilter={themeFilter} onTheme={setThemeFilter} onOpenEntry={openEntry} />
+            <TypeIndex
+              canon={canon}
+              translation={translation}
+              entries={entries}
+              prophecies={prophecies}
+              collection={collection}
+              onCollection={setCollection}
+              themeFilter={themeFilter}
+              onTheme={setThemeFilter}
+              onOpenEntry={openEntry}
+              onOpenProphecy={openProphecy}
+            />
           )}
         </aside>
       )}

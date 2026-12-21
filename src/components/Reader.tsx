@@ -10,7 +10,7 @@ import {
   refId,
   toIndex,
 } from "@/lib/bible";
-import { type Entry, THEMES, entriesTouching } from "@/lib/typology";
+import { COLLECTIONS, type Entry, THEMES, entriesTouching } from "@/lib/typology";
 import { PassageSearch } from "./Controls";
 import { VerseText, useVerses } from "./Passage";
 import ShareSheet from "./ShareSheet";
@@ -23,9 +23,11 @@ type Props = {
   focus: number | null;
   xrefs: XRef[] | null;
   entries: Entry[];
+  prophecies: Entry[];
   onFocus: (idx: number | null) => void;
   onGo: (idx: number) => void;
   onOpenEntry: (i: number) => void;
+  onOpenProphecy: (i: number) => void;
   /** Selected cross-reference target (highlighted in the link color on the map). */
   selected: number | null;
   onSelect: (to: number | null) => void;
@@ -47,7 +49,7 @@ type Props = {
 const PAGE = 10;
 
 export default function Reader(p: Props) {
-  const { canon, translation, book, chapter, focus, xrefs, entries } = p;
+  const { canon, translation, book, chapter, focus, xrefs, entries, prophecies } = p;
   const b = canon.books[book];
   const [text, setText] = useState<string[] | null>(null);
   const [shown, setShown] = useState(PAGE);
@@ -90,11 +92,22 @@ export default function Reader(p: Props) {
     for (let i = 0; i < text.length; i++) {
       const hit = entriesTouching(entries, first + i);
       if (hit.length) m.set(first + i, THEMES[entries[hit[0]].theme].color);
+      else {
+        const ph = entriesTouching(prophecies, first + i);
+        if (ph.length) m.set(first + i, THEMES[prophecies[ph[0]].theme].color);
+      }
     }
     return m;
-  }, [entries, first, text]);
+  }, [entries, prophecies, first, text]);
 
-  const focusEntries = focus !== null ? entriesTouching(entries, focus) : [];
+  // Curated entries on the focused verse: types first, then prophecies.
+  const focusEntries: { e: Entry; open: () => void }[] =
+    focus === null
+      ? []
+      : [
+          ...entriesTouching(entries, focus).map((i) => ({ e: entries[i], open: () => p.onOpenEntry(i) })),
+          ...entriesTouching(prophecies, focus).map((i) => ({ e: prophecies[i], open: () => p.onOpenProphecy(i) })),
+        ];
   const nCh = b.chapters.length;
   const go = (bk: number, ch: number) => p.onGo(toIndex(canon, { book: bk, chapter: ch, verse: 1 }));
   const prev = () => (chapter > 1 ? go(book, chapter - 1) : book > 0 && go(book - 1, canon.books[book - 1].chapters.length));
@@ -102,17 +115,16 @@ export default function Reader(p: Props) {
 
   const connections = (
     <>
-      {focusEntries.map((i) => {
-        const e = entries[i];
+      {focusEntries.map(({ e, open }) => {
         return (
           <button
-            key={e.id}
+            key={`${e.collection}-${e.id}`}
             type="button"
-            onClick={() => p.onOpenEntry(i)}
+            onClick={open}
             className="type-link mb-3 block w-full text-left"
             style={{ "--c": THEMES[e.theme].color } as React.CSSProperties}
           >
-            <span className="smallcaps text-meta text-muted">Type &amp; shadow · {THEMES[e.theme].label}</span>
+            <span className="smallcaps text-meta text-muted">{COLLECTIONS[e.collection].kicker} · {THEMES[e.theme].label}</span>
             <span className="block font-display text-xl text-parchment">{e.title} →</span>
           </button>
         );

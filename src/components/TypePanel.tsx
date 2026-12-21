@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import type { Canon, TranslationId } from "@/lib/bible";
-import { type Entry, type ThemeId, THEMES, TIERS } from "@/lib/typology";
-import { Credit, Icon } from "./Controls";
+import { type Collection, COLLECTIONS, type Entry, type ThemeId, THEMES, themesOf, tiersOf } from "@/lib/typology";
+import { Credit, Icon, Segmented } from "./Controls";
 import Passage, { useQuote } from "./Passage";
 import ShareSheet from "./ShareSheet";
 
@@ -24,6 +24,8 @@ export function TypeEntry({
 }) {
   const e = entries[index];
   const theme = THEMES[e.theme];
+  const C = COLLECTIONS[e.collection];
+  const TIERS = tiersOf(e.collection);
   const anchor: [number, number] = [e.anchor.from, e.anchor.to];
 
   const [sharing, setSharing] = useState(false);
@@ -32,21 +34,21 @@ export function TypeEntry({
       <header className="border-b border-parchment/10 px-7 pb-5 pt-6">
         <div className="mb-3 flex items-center justify-between pr-9">
           <button type="button" className="smallcaps text-xs text-muted hover:text-parchment" onClick={() => onOpenEntry(null)}>
-            ‹ All types
+            ‹ All {e.collection}
           </button>
           <div className="flex gap-1">
-            <button type="button" className="icon-btn" aria-label="Share this type" title="Share" onClick={() => setSharing(true)}>
+            <button type="button" className="icon-btn" aria-label={`Share this ${C.one}`} title="Share" onClick={() => setSharing(true)}>
               <Icon name="share" />
             </button>
             <button
               type="button"
               className="icon-btn"
-              aria-label="Previous type"
+              aria-label={`Previous ${C.one}`}
               onClick={() => onOpenEntry((index - 1 + entries.length) % entries.length)}
             >
               ‹
             </button>
-            <button type="button" className="icon-btn" aria-label="Next type" onClick={() => onOpenEntry((index + 1) % entries.length)}>
+            <button type="button" className="icon-btn" aria-label={`Next ${C.one}`} onClick={() => onOpenEntry((index + 1) % entries.length)}>
               ›
             </button>
           </div>
@@ -69,7 +71,7 @@ export function TypeEntry({
       </header>
 
       <div className="min-h-0 flex-1 overflow-y-auto px-7 py-6">
-        <Side label="Shadow" sub="Old Testament">
+        <Side label={C.left} sub="Old Testament">
           {e.shadow.map((p) => (
             <Block key={p.label} label={p.label} onRead={() => onRead(p.from)}>
               <Passage canon={canon} translation={translation} from={p.from} to={p.to} />
@@ -83,7 +85,7 @@ export function TypeEntry({
           </svg>
           <span className="h-px flex-1 bg-gradient-to-l from-transparent to-[var(--cc)] opacity-50" />
         </div>
-        <Side label="Substance" sub="New Testament">
+        <Side label={C.right} sub="New Testament">
           {e.substance.map((p) => (
             <Block key={p.label} label={p.label} onRead={() => onRead(p.from)} anchor={p.from <= anchor[0] && anchor[0] <= p.to}>
               <Passage canon={canon} translation={translation} from={p.from} to={p.to} highlight={anchor} />
@@ -91,11 +93,16 @@ export function TypeEntry({
           ))}
         </Side>
         <p className="mt-8 border-t border-parchment/10 pt-4 text-meta italic leading-snug text-muted">
-          Highlighted: the New Testament words that make this connection. Draft entry, awaiting theological review.
+          {C.highlighted} Draft entry, awaiting theological review.
         </p>
       </div>
       {sharing && (
-        <ShareSheet target={{ type: e.id }} name={e.title} translation={translation} onClose={() => setSharing(false)} />
+        <ShareSheet
+          target={e.collection === "types" ? { type: e.id } : { prophecy: e.id }}
+          name={e.title}
+          translation={translation}
+          onClose={() => setSharing(false)}
+        />
       )}
     </article>
   );
@@ -141,9 +148,13 @@ export function TypeIndex({
   canon,
   translation,
   entries,
+  prophecies,
+  collection,
+  onCollection,
   themeFilter,
   onTheme,
   onOpenEntry,
+  onOpenProphecy,
   showCredit,
 }: {
   canon: Canon;
@@ -151,25 +162,43 @@ export function TypeIndex({
   /** Phones show the credit here; desktop shows it in the page footer. */
   showCredit?: boolean;
   entries: Entry[];
+  prophecies: Entry[];
+  collection: Collection;
+  onCollection: (c: Collection) => void;
   themeFilter: ThemeId | null;
   onTheme: (t: ThemeId | null) => void;
   onOpenEntry: (i: number) => void;
+  onOpenProphecy: (i: number) => void;
 }) {
-  const themes = Object.keys(THEMES) as ThemeId[];
-  const motto = useQuote(canon, translation, "Col 2:17");
+  const C = COLLECTIONS[collection];
+  const list = collection === "types" ? entries : prophecies;
+  const open = collection === "types" ? onOpenEntry : onOpenProphecy;
+  const themes = themesOf(collection);
+  const motto = useQuote(canon, translation, C.motto);
   return (
     <div className="h-full overflow-y-auto px-7 pb-10 pt-6">
+      <div className="mb-6 pr-9">
+        <Segmented
+          role="tablist"
+          stretch
+          value={collection}
+          onChange={onCollection}
+          options={
+            [
+              ["types", "Types & Shadows"],
+              ["prophecies", "Prophecies"],
+            ] as const
+          }
+        />
+      </div>
       <p className="font-display text-[1.65rem] leading-snug text-parchment">
         “{motto ?? "\u00a0"}”
       </p>
-      <p className="smallcaps mt-1 text-xs text-muted">Colossians 2:17 · {translation}</p>
+      <p className="smallcaps mt-1 text-xs text-muted">{C.mottoRef} · {translation}</p>
 
-      <p className="mt-6 text-[calc(16px*var(--read-scale))] leading-relaxed text-soft">
-        Each colored arc is a connection the New Testament makes itself. Nothing is here on tradition or
-        inference alone: every entry points to the verse that states it.
-      </p>
+      <p className="mt-6 text-[calc(16px*var(--read-scale))] leading-relaxed text-soft">{C.intro}</p>
       <dl className="mt-5 space-y-3">
-        {Object.values(TIERS).map((t) => (
+        {Object.values(tiersOf(collection)).map((t) => (
           <div key={t.label} className="grid grid-cols-[5.5rem_1fr] gap-3">
             <dt className="smallcaps pt-[2px] text-meta text-gold">{t.label}</dt>
             <dd className="text-[calc(14px*var(--read-scale))] leading-snug text-soft">{t.description}</dd>
@@ -179,8 +208,8 @@ export function TypeIndex({
 
       <div className="mt-8 space-y-7">
         {themes.map((th) => {
-          const list = entries.map((e, i) => [e, i] as const).filter(([e]) => e.theme === th);
-          if (!list.length) return null;
+          const group = list.map((e, i) => [e, i] as const).filter(([e]) => e.theme === th);
+          if (!group.length) return null;
           const active = themeFilter === th;
           return (
             <section key={th} style={{ "--c": THEMES[th].color } as React.CSSProperties}>
@@ -193,15 +222,15 @@ export function TypeIndex({
               >
                 <i className="h-2 w-2 rounded-full bg-[var(--cc)]" />
                 {THEMES[th].label}
-                <span className="text-muted">{list.length}</span>
+                <span className="text-muted">{group.length}</span>
                 {active && <span className="ml-auto text-meta text-muted">showing only · clear</span>}
               </button>
               <ul>
-                {list.map(([e, i]) => (
+                {group.map(([e, i]) => (
                   <li key={e.id}>
                     <button
                       type="button"
-                      onClick={() => onOpenEntry(i)}
+                      onClick={() => open(i)}
                       className="group flex w-full items-baseline justify-between gap-4 border-b border-parchment/[0.06] py-[7px] text-left"
                     >
                       <span className="text-[calc(16px*var(--read-scale))] text-parchment/85 group-hover:text-[var(--ct)]">{e.title}</span>
@@ -217,16 +246,30 @@ export function TypeIndex({
         })}
       </div>
 
-      <details className="mt-10 text-[calc(14px*var(--read-scale))] leading-relaxed text-muted">
-        <summary className="smallcaps cursor-pointer text-meta text-soft hover:text-parchment">
-          Why isn&apos;t Joseph here?
-        </summary>
-        <p className="mt-2">
-          Many well-loved types, like Joseph, Boaz, or Rahab&apos;s scarlet cord, are drawn by teachers rather than
-          stated in the New Testament. They may be true, but this map only includes connections Scripture makes
-          explicitly. If the text doesn&apos;t say it, it isn&apos;t drawn.
-        </p>
-      </details>
+      {collection === "types" ? (
+        <details className="mt-10 text-[calc(14px*var(--read-scale))] leading-relaxed text-muted">
+          <summary className="smallcaps cursor-pointer text-meta text-soft hover:text-parchment">
+            Why isn&apos;t Joseph here?
+          </summary>
+          <p className="mt-2">
+            Many well-loved types, like Joseph, Boaz, or Rahab&apos;s scarlet cord, are drawn by teachers rather than
+            stated in the New Testament. They may be true, but this map only includes connections Scripture makes
+            explicitly. If the text doesn&apos;t say it, it isn&apos;t drawn.
+          </p>
+        </details>
+      ) : (
+        <details className="mt-10 text-[calc(14px*var(--read-scale))] leading-relaxed text-muted">
+          <summary className="smallcaps cursor-pointer text-meta text-soft hover:text-parchment">
+            Aren&apos;t there hundreds of prophecies?
+          </summary>
+          <p className="mt-2">
+            Lists of three hundred or more count every verse a teacher has ever read as messianic. This one keeps
+            only the passages the New Testament itself says were fulfilled in Christ, or quotes and applies to him,
+            and cites the verse that does so. Where several New Testament writers use the same promise, they are
+            gathered under one entry.
+          </p>
+        </details>
+      )}
 
       {showCredit && (
         <p className="mt-10 border-t border-parchment/10 pt-4 text-meta italic text-muted">

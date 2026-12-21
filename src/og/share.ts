@@ -3,7 +3,7 @@
 import { type Canon, parseRefId, refId } from "@/lib/bible";
 import { DEFAULTS, PALETTE_COLORS } from "@/lib/settingsConfig";
 import { FORMATS, pick } from "@/lib/shareUrl";
-import { type Entry, resolveEntries } from "@/lib/typology";
+import { COLLECTIONS, type Entry, resolveEntries, resolveProphecies } from "@/lib/typology";
 import { isTranslation } from "./data";
 
 export type ShareTarget =
@@ -16,6 +16,11 @@ export function parseTarget(canon: Canon, q: URLSearchParams): ShareTarget | nul
   const type = q.get("type");
   if (type) {
     const entry = resolveEntries(canon).find((e) => e.id === type);
+    return entry ? { kind: "type", entry } : null;
+  }
+  const prophecy = q.get("prophecy");
+  if (prophecy) {
+    const entry = resolveProphecies(canon).find((e) => e.id === prophecy);
     return entry ? { kind: "type", entry } : null;
   }
   const a = parseRefId(canon, q.get("a") ?? "");
@@ -38,5 +43,5 @@ export function parseStyle(q: URLSearchParams) {
 
 /** Where the share link should land in the app. */
 export function appHash(canon: Canon, target: ShareTarget) {
-  return target.kind === "type" ? `#type/${target.entry.id}` : `#${refId(canon, target.a)}`;
+  return target.kind === "type" ? `#${COLLECTIONS[target.entry.collection].hash}/${target.entry.id}` : `#${refId(canon, target.a)}`;
 }

@@ -4,7 +4,7 @@ import { type Mode, VOTE_STEPS } from "@/lib/arcs";
 import { type Canon, type TranslationId, type VerseRef, type XRef, parseQuery, toIndex } from "@/lib/bible";
 import type { Theme } from "@/lib/palette";
 import type { PaletteId } from "@/lib/settingsConfig";
-import type { Entry, ThemeId, TypeArc } from "@/lib/typology";
+import type { Collection, Entry, ThemeId, TypeArc } from "@/lib/typology";
 import ArcCanvas from "./ArcCanvas";
 import BookPicker from "./BookPicker";
 import BookView from "./BookView";
@@ -26,6 +26,9 @@ type Props = {
   canon: Canon;
   arcs: Int16Array | null;
   entries: Entry[];
+  prophecies: Entry[];
+  collection: Collection;
+  onCollection: (c: Collection) => void;
   typeArcs: TypeArc[];
   tab: Tab;
   onTab: (t: Tab) => void;
@@ -48,6 +51,8 @@ type Props = {
   onPin: (to: number | null) => void;
   readerAt: VerseRef | null;
   entryView: number | null;
+  prophecyView: number | null;
+  onOpenProphecy: (i: number | null) => void;
   onOpenVerse: (idx: number) => void;
   onOpenChapter: (idx: number) => void;
   onOpenEntry: (i: number | null) => void;
@@ -59,7 +64,7 @@ type Props = {
 const SUGGESTIONS = ["Gen 22", "Exod 12", "Ps 22", "Isa 53", "John 3", "Heb 9"];
 
 export default function MobileShell(p: Props) {
-  const { canon, arcs, entries, typeArcs, tab, mode, book } = p;
+  const { canon, arcs, entries, prophecies, typeArcs, tab, mode, book } = p;
   const minVotes = VOTE_STEPS[p.voteStep];
   // Suggestions are known-good references.
   const go = (q: string) => p.onOpenVerse(toIndex(canon, parseQuery(canon, q)!));
@@ -191,8 +196,31 @@ export default function MobileShell(p: Props) {
                   />
                 </div>
               </>
+            ) : p.prophecyView !== null ? (
+              <div className="min-h-0 flex-1">
+                <TypeEntry
+                  canon={canon}
+                  translation={p.translation}
+                  entries={prophecies}
+                  index={p.prophecyView}
+                  onOpenEntry={p.onOpenProphecy}
+                  onRead={p.onOpenVerse}
+                />
+              </div>
             ) : (
-              <TypeIndex showCredit canon={canon} translation={p.translation} entries={entries} themeFilter={p.themeFilter} onTheme={p.onTheme} onOpenEntry={p.onOpenEntry} />
+              <TypeIndex
+                showCredit
+                canon={canon}
+                translation={p.translation}
+                entries={entries}
+                prophecies={prophecies}
+                collection={p.collection}
+                onCollection={p.onCollection}
+                themeFilter={p.themeFilter}
+                onTheme={p.onTheme}
+                onOpenEntry={p.onOpenEntry}
+                onOpenProphecy={p.onOpenProphecy}
+              />
             )}
           </section>
         )}
@@ -214,6 +242,8 @@ export default function MobileShell(p: Props) {
                     focus={p.focus}
                     xrefs={p.focusXrefs}
                     entries={entries}
+                    prophecies={prophecies}
+                    onOpenProphecy={p.onOpenProphecy}
                     onFocus={p.onFocus}
                     onGo={p.onOpenVerse}
                     onOpenEntry={p.onOpenEntry}

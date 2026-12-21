@@ -1,6 +1,7 @@
 // The share link and share image URL format, used by the client (ShareSheet)
 // and the server (/s page, /card route). Client-safe: no Node imports.
 //   /s?type=serpent                 a curated type
+//   /s?prophecy=davids-throne       a prophecy
 //   /s?a=John.3.14&b=Num.21.8&be=…  a cross-reference (be = end of b, optional)
 //   /card?…&t=KJV&f=square&theme=light&p=lapis   the image
 
@@ -11,7 +12,7 @@ export const FORMATS = {
 } as const;
 export type Format = keyof typeof FORMATS;
 
-export type ShareParams = { type: string } | { a: string; b: string; be?: string };
+export type ShareParams = { type: string } | { prophecy: string } | { a: string; b: string; be?: string };
 export type ShareStyle = { t?: string; f?: Format; theme?: "dark" | "light"; p?: string };
 
 export function shareQuery(target: ShareParams, style: ShareStyle = {}) {

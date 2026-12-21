@@ -6,7 +6,7 @@ import { paper, reach as reachOf, spanColor } from "@/lib/palette";
 import { type PaletteColors, TEXT_MIX } from "@/lib/settingsConfig";
 import { FORMATS, type Format } from "@/lib/shareUrl";
 import { SITE_HOST, SITE_NAME, TAGLINE } from "@/lib/site";
-import { type Entry, THEMES, TIERS } from "@/lib/typology";
+import { COLLECTIONS, type Entry, THEMES, tiersOf } from "@/lib/typology";
 import { type OgArcs, clip, passageText, readData } from "./data";
 
 type Side = { label?: string; ref: string; text: string };
@@ -64,11 +64,11 @@ export async function typeCard(e: Entry, canon: Canon, translation: TranslationI
   // The link preview shows no passages, so it doesn't load them.
   const [left, right] = format === "wide" ? ["", ""] : await Promise.all([text(s.from, s.to), text(t.from, t.to)]);
   return {
-    kicker: format === "wide" ? THEMES[e.theme].label : `${THEMES[e.theme].label} · ${TIERS[e.tier].label}`,
+    kicker: format === "wide" ? THEMES[e.theme].label : `${THEMES[e.theme].label} · ${tiersOf(e.collection)[e.tier].label}`,
     color: THEMES[e.theme].color,
     title: e.title,
-    left: { label: "Shadow", ref: s.label, text: left },
-    right: { label: "Substance", ref: t.label, text: right },
+    left: { label: COLLECTIONS[e.collection].left, ref: s.label, text: left },
+    right: { label: COLLECTIONS[e.collection].right, ref: t.label, text: right },
     arc: [s.from, e.anchor.from],
   };
 }

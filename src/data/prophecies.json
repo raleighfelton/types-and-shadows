@@ -1,0 +1,934 @@
+{
+  "themes": {
+    "herald": {
+      "label": "Forerunner & Herald",
+      "color": "#9bb35a"
+    },
+    "lineage": {
+      "label": "Seed & Throne",
+      "color": "#8e7cc3"
+    },
+    "birth": {
+      "label": "Birth & Childhood",
+      "color": "#e08e6d"
+    },
+    "ministry": {
+      "label": "Anointing & Ministry",
+      "color": "#5f9e8f"
+    },
+    "rejection": {
+      "label": "Rejection & Betrayal",
+      "color": "#b8456b"
+    },
+    "passion": {
+      "label": "Suffering & Death",
+      "color": "#d4553f"
+    },
+    "resurrection": {
+      "label": "Resurrection & Spirit",
+      "color": "#e9d8a6"
+    },
+    "reign": {
+      "label": "Ascension & Reign",
+      "color": "#4f7fc0"
+    }
+  },
+  "tiers": {
+    "named": {
+      "label": "Named",
+      "description": "The New Testament says this scripture was fulfilled, or says outright: this is he, this is that."
+    },
+    "applied": {
+      "label": "Applied",
+      "description": "The New Testament quotes the passage and applies it to Christ without a fulfilment formula."
+    }
+  },
+  "entries": [
+    {
+      "id": "voice-in-the-wilderness",
+      "title": "The voice in the wilderness",
+      "tier": "named",
+      "theme": "herald",
+      "shadow": [
+        "Isa 40:3-5"
+      ],
+      "substance": [
+        "Matt 3:3",
+        "Mark 1:3",
+        "Luke 3:4-6",
+        "John 1:23"
+      ],
+      "anchor": "Matt 3:3",
+      "note": "Matthew says John is the one Isaiah spoke of, and John himself answers the priests with the same verse."
+    },
+    {
+      "id": "messenger-before-thy-face",
+      "title": "My messenger before thy face",
+      "tier": "named",
+      "theme": "herald",
+      "shadow": [
+        "Mal 3:1",
+        "Exod 23:20"
+      ],
+      "substance": [
+        "Matt 11:10",
+        "Mark 1:2",
+        "Luke 7:27"
+      ],
+      "anchor": "Matt 11:10",
+      "note": "Jesus says of John, this is he of whom it is written, and quotes Malachi's messenger who prepares the way."
+    },
+    {
+      "id": "elijah-come",
+      "title": "Elijah has already come",
+      "tier": "named",
+      "theme": "herald",
+      "shadow": [
+        "Mal 4:5-6"
+      ],
+      "substance": [
+        "Matt 11:14",
+        "Matt 17:12-13",
+        "Luke 1:17"
+      ],
+      "anchor": "Matt 17:12",
+      "note": "Malachi promised Elijah before the day of the Lord. Jesus says Elijah has come already, and the disciples understand he means John."
+    },
+    {
+      "id": "seed-of-abraham",
+      "title": "In thy seed shall all nations be blessed",
+      "tier": "named",
+      "theme": "lineage",
+      "shadow": [
+        "Gen 12:3",
+        "Gen 22:18"
+      ],
+      "substance": [
+        "Acts 3:25-26",
+        "Gal 3:8",
+        "Gal 3:16"
+      ],
+      "anchor": "Gal 3:16",
+      "note": "Paul reads the promise to Abraham's seed as singular: to thy seed, which is Christ. Peter says God sent Jesus to Israel first for the same promise."
+    },
+    {
+      "id": "davids-throne",
+      "title": "A son on David's throne",
+      "tier": "named",
+      "theme": "lineage",
+      "shadow": [
+        "2Sam 7:12-14",
+        "Ps 132:11"
+      ],
+      "substance": [
+        "Luke 1:32-33",
+        "Acts 2:30-31",
+        "Heb 1:5"
+      ],
+      "anchor": "Acts 2:30",
+      "note": "Peter says David, being a prophet, knew God had sworn to raise up Christ to sit on his throne. Hebrews reads I will be to him a Father of the Son."
+    },
+    {
+      "id": "root-of-jesse",
+      "title": "The root of Jesse",
+      "tier": "applied",
+      "theme": "lineage",
+      "shadow": [
+        "Isa 11:1",
+        "Isa 11:10"
+      ],
+      "substance": [
+        "Rom 15:12",
+        "Rev 5:5",
+        "Rev 22:16"
+      ],
+      "anchor": "Rom 15:12",
+      "note": "Paul quotes Isaiah's root of Jesse rising to reign over the Gentiles. In Revelation Jesus names himself the root and offspring of David."
+    },
+    {
+      "id": "virgin",
+      "title": "A virgin shall conceive",
+      "tier": "named",
+      "theme": "birth",
+      "shadow": [
+        "Isa 7:14"
+      ],
+      "substance": [
+        "Matt 1:22-23"
+      ],
+      "anchor": "Matt 1:22",
+      "note": "Matthew's first fulfilment. The virgin's son is named Immanuel, God with us."
+    },
+    {
+      "id": "bethlehem",
+      "title": "Out of Bethlehem",
+      "tier": "named",
+      "theme": "birth",
+      "shadow": [
+        "Mic 5:2"
+      ],
+      "substance": [
+        "Matt 2:5-6",
+        "John 7:42"
+      ],
+      "anchor": "Matt 2:5",
+      "note": "The scribes tell Herod where Christ is born because the prophet wrote it. Even the crowd in John knows Christ comes from Bethlehem."
+    },
+    {
+      "id": "out-of-egypt",
+      "title": "Out of Egypt have I called my son",
+      "tier": "named",
+      "theme": "birth",
+      "shadow": [
+        "Hos 11:1"
+      ],
+      "substance": [
+        "Matt 2:15"
+      ],
+      "anchor": "Matt 2:15",
+      "note": "Hosea's line about Israel leaving Egypt becomes, in Matthew, the return of the child Jesus. The nation's story is retold in one Son."
+    },
+    {
+      "id": "rachel-weeping",
+      "title": "Rachel weeping for her children",
+      "tier": "named",
+      "theme": "birth",
+      "shadow": [
+        "Jer 31:15"
+      ],
+      "substance": [
+        "Matt 2:17-18"
+      ],
+      "anchor": "Matt 2:17",
+      "note": "Herod's slaughter in Bethlehem fulfils Jeremiah's weeping in Ramah. Matthew hears the exile's grief in the first blood shed over Jesus."
+    },
+    {
+      "id": "nazarene",
+      "title": "He shall be called a Nazarene",
+      "tier": "named",
+      "theme": "birth",
+      "shadow": [
+        "Isa 11:1"
+      ],
+      "substance": [
+        "Matt 2:23"
+      ],
+      "anchor": "Matt 2:23",
+      "note": "No single verse says Nazarene, so Matthew says the prophets, plural. Isaiah's branch, netzer, is the nearest word."
+    },
+    {
+      "id": "light-in-galilee",
+      "title": "Light in Galilee",
+      "tier": "named",
+      "theme": "ministry",
+      "shadow": [
+        "Isa 9:1-2"
+      ],
+      "substance": [
+        "Matt 4:13-16"
+      ],
+      "anchor": "Matt 4:14",
+      "note": "Jesus settles in Capernaum, and Matthew says Zebulun and Naphtali see the great light Isaiah promised."
+    },
+    {
+      "id": "anointed-to-preach",
+      "title": "The Spirit of the Lord is upon me",
+      "tier": "named",
+      "theme": "ministry",
+      "shadow": [
+        "Isa 61:1-2"
+      ],
+      "substance": [
+        "Luke 4:17-21"
+      ],
+      "anchor": "Luke 4:21",
+      "note": "Jesus reads Isaiah in Nazareth, closes the book, and says this day is this scripture fulfilled in your ears."
+    },
+    {
+      "id": "blind-see-lame-walk",
+      "title": "The blind see, the lame walk",
+      "tier": "applied",
+      "theme": "ministry",
+      "shadow": [
+        "Isa 35:5-6",
+        "Isa 29:18"
+      ],
+      "substance": [
+        "Matt 11:4-6",
+        "Luke 7:22"
+      ],
+      "anchor": "Matt 11:5",
+      "note": "Asked by John's disciples if he is the one, Jesus answers in Isaiah's words and lets the healings speak."
+    },
+    {
+      "id": "he-bore-our-sicknesses",
+      "title": "Himself took our infirmities",
+      "tier": "named",
+      "theme": "ministry",
+      "shadow": [
+        "Isa 53:4"
+      ],
+      "substance": [
+        "Matt 8:16-17"
+      ],
+      "anchor": "Matt 8:17",
+      "note": "An evening of healings in Capernaum, and Matthew reaches for the suffering servant. He bore our sicknesses."
+    },
+    {
+      "id": "servant-who-will-not-cry",
+      "title": "A bruised reed shall he not break",
+      "tier": "named",
+      "theme": "ministry",
+      "shadow": [
+        "Isa 42:1-4"
+      ],
+      "substance": [
+        "Matt 12:15-21"
+      ],
+      "anchor": "Matt 12:17",
+      "note": "Jesus withdraws and tells the crowds not to make him known. Matthew says this is Isaiah's quiet servant, in whom the Gentiles will trust."
+    },
+    {
+      "id": "parables",
+      "title": "I will open my mouth in parables",
+      "tier": "named",
+      "theme": "ministry",
+      "shadow": [
+        "Ps 78:2"
+      ],
+      "substance": [
+        "Matt 13:34-35"
+      ],
+      "anchor": "Matt 13:35",
+      "note": "Matthew says the parables themselves fulfil the psalmist, uttering things kept secret from the foundation of the world."
+    },
+    {
+      "id": "prophet-like-moses",
+      "title": "A prophet like unto me",
+      "tier": "applied",
+      "theme": "ministry",
+      "shadow": [
+        "Deut 18:15-19"
+      ],
+      "substance": [
+        "Acts 3:22-26",
+        "Acts 7:37"
+      ],
+      "anchor": "Acts 3:22",
+      "note": "Peter quotes Moses' promise of a prophet from among the brethren and says God sent that one, Jesus, to Israel first."
+    },
+    {
+      "id": "eyes-they-have-closed",
+      "title": "Hearing, they shall not understand",
+      "tier": "named",
+      "theme": "rejection",
+      "shadow": [
+        "Isa 6:9-10"
+      ],
+      "substance": [
+        "Matt 13:14-15",
+        "John 12:39-40",
+        "Acts 28:25-27"
+      ],
+      "anchor": "Matt 13:14",
+      "note": "Jesus says Isaiah's prophecy is fulfilled in those who hear the parables and do not understand. John and Paul say the same of the unbelieving."
+    },
+    {
+      "id": "who-hath-believed",
+      "title": "Who hath believed our report?",
+      "tier": "named",
+      "theme": "rejection",
+      "shadow": [
+        "Isa 53:1"
+      ],
+      "substance": [
+        "John 12:37-38",
+        "Rom 10:16"
+      ],
+      "anchor": "John 12:38",
+      "note": "After all the signs they did not believe, John says, so that Isaiah's word might be fulfilled."
+    },
+    {
+      "id": "hated-without-cause",
+      "title": "They hated me without a cause",
+      "tier": "named",
+      "theme": "rejection",
+      "shadow": [
+        "Ps 69:4",
+        "Ps 35:19"
+      ],
+      "substance": [
+        "John 15:24-25"
+      ],
+      "anchor": "John 15:25",
+      "note": "Jesus tells the disciples the world's hatred of him fulfils the word written in their law."
+    },
+    {
+      "id": "stone-the-builders-rejected",
+      "title": "The stone which the builders rejected",
+      "tier": "named",
+      "theme": "rejection",
+      "shadow": [
+        "Ps 118:22-23"
+      ],
+      "substance": [
+        "Matt 21:42",
+        "Mark 12:10-11",
+        "Luke 20:17",
+        "Acts 4:11",
+        "1Pet 2:7"
+      ],
+      "anchor": "Acts 4:11",
+      "note": "Jesus asks the priests, did ye never read. Peter tells the same priests, this is the stone which ye builders set at nought."
+    },
+    {
+      "id": "stone-of-stumbling",
+      "title": "A stone of stumbling",
+      "tier": "applied",
+      "theme": "rejection",
+      "shadow": [
+        "Isa 8:14",
+        "Isa 28:16"
+      ],
+      "substance": [
+        "Rom 9:32-33",
+        "Rom 10:11",
+        "1Pet 2:6-8"
+      ],
+      "anchor": "Rom 9:33",
+      "note": "Paul and Peter both join Isaiah's two stones: the sure foundation laid in Zion, and the rock Israel stumbled over."
+    },
+    {
+      "id": "he-that-eateth-bread",
+      "title": "He that eateth bread with me",
+      "tier": "named",
+      "theme": "rejection",
+      "shadow": [
+        "Ps 41:9"
+      ],
+      "substance": [
+        "John 13:18",
+        "Acts 1:16"
+      ],
+      "anchor": "John 13:18",
+      "note": "At the supper Jesus says the betrayal fulfils the psalm. Peter says the Spirit spoke it by David's mouth concerning Judas."
+    },
+    {
+      "id": "judas-office",
+      "title": "His bishopric let another take",
+      "tier": "named",
+      "theme": "rejection",
+      "shadow": [
+        "Ps 69:25",
+        "Ps 109:8"
+      ],
+      "substance": [
+        "Acts 1:20",
+        "John 17:12"
+      ],
+      "anchor": "Acts 1:20",
+      "note": "Peter reads Judas's end and his replacement from two psalms, having just said this scripture must needs have been fulfilled."
+    },
+    {
+      "id": "thirty-pieces",
+      "title": "Thirty pieces of silver",
+      "tier": "named",
+      "theme": "rejection",
+      "shadow": [
+        "Zech 11:12-13"
+      ],
+      "substance": [
+        "Matt 27:3-10"
+      ],
+      "anchor": "Matt 27:9",
+      "note": "The price of the shepherd, cast to the potter in the house of the Lord. Matthew says the priests' purchase of the field fulfilled it."
+    },
+    {
+      "id": "smite-the-shepherd",
+      "title": "Smite the shepherd, scatter the sheep",
+      "tier": "named",
+      "theme": "passion",
+      "shadow": [
+        "Zech 13:7"
+      ],
+      "substance": [
+        "Matt 26:31",
+        "Matt 26:54-56",
+        "Mark 14:27"
+      ],
+      "anchor": "Matt 26:31",
+      "note": "Jesus quotes Zechariah on the way to Gethsemane. When the disciples flee, Matthew says the scriptures of the prophets were fulfilled."
+    },
+    {
+      "id": "why-did-the-heathen-rage",
+      "title": "Why did the heathen rage?",
+      "tier": "named",
+      "theme": "passion",
+      "shadow": [
+        "Ps 2:1-2"
+      ],
+      "substance": [
+        "Acts 4:25-28"
+      ],
+      "anchor": "Acts 4:27",
+      "note": "The church prays Psalm 2 and names its cast: Herod, Pilate, the Gentiles and Israel, gathered against God's holy child Jesus."
+    },
+    {
+      "id": "zeal-and-reproach",
+      "title": "The zeal of thine house",
+      "tier": "applied",
+      "theme": "passion",
+      "shadow": [
+        "Ps 69:9"
+      ],
+      "substance": [
+        "John 2:17",
+        "Rom 15:3"
+      ],
+      "anchor": "John 2:17",
+      "note": "The disciples remember the psalm as Jesus clears the temple. Paul takes the second half of the same verse for the reproaches that fell on Christ."
+    },
+    {
+      "id": "lamb-to-the-slaughter",
+      "title": "Led as a sheep to the slaughter",
+      "tier": "named",
+      "theme": "passion",
+      "shadow": [
+        "Isa 53:7-8"
+      ],
+      "substance": [
+        "Acts 8:32-35"
+      ],
+      "anchor": "Acts 8:35",
+      "note": "The Ethiopian is reading Isaiah 53 when Philip climbs in. Beginning at the same scripture, he preaches Jesus."
+    },
+    {
+      "id": "by-his-stripes",
+      "title": "By whose stripes ye were healed",
+      "tier": "applied",
+      "theme": "passion",
+      "shadow": [
+        "Isa 53:5-6",
+        "Isa 53:9",
+        "Isa 53:12"
+      ],
+      "substance": [
+        "1Pet 2:22-25",
+        "Heb 9:28",
+        "Rom 4:25"
+      ],
+      "anchor": "1Pet 2:24",
+      "note": "Peter strings Isaiah 53 through one paragraph: no sin, no guile, bore our sins, stripes, sheep gone astray."
+    },
+    {
+      "id": "numbered-with-transgressors",
+      "title": "Numbered with the transgressors",
+      "tier": "named",
+      "theme": "passion",
+      "shadow": [
+        "Isa 53:12"
+      ],
+      "substance": [
+        "Luke 22:37",
+        "Mark 15:28"
+      ],
+      "anchor": "Luke 22:37",
+      "note": "Jesus says this that is written must yet be accomplished in me. Mark sets the verse between the two thieves."
+    },
+    {
+      "id": "they-parted-my-garments",
+      "title": "They parted my garments",
+      "tier": "named",
+      "theme": "passion",
+      "shadow": [
+        "Ps 22:18"
+      ],
+      "substance": [
+        "Matt 27:35",
+        "John 19:23-24"
+      ],
+      "anchor": "John 19:24",
+      "note": "The soldiers divide the clothes and cast lots for the seamless coat. John says it was so the scripture might be fulfilled."
+    },
+    {
+      "id": "i-thirst",
+      "title": "In my thirst they gave me vinegar",
+      "tier": "named",
+      "theme": "passion",
+      "shadow": [
+        "Ps 69:21"
+      ],
+      "substance": [
+        "John 19:28-29",
+        "Matt 27:34",
+        "Matt 27:48"
+      ],
+      "anchor": "John 19:28",
+      "note": "Jesus says I thirst so that, John says, the scripture might be fulfilled. The sponge of vinegar follows."
+    },
+    {
+      "id": "forsaken",
+      "title": "My God, why hast thou forsaken me?",
+      "tier": "applied",
+      "theme": "passion",
+      "shadow": [
+        "Ps 22:1"
+      ],
+      "substance": [
+        "Matt 27:46",
+        "Mark 15:34"
+      ],
+      "anchor": "Matt 27:46",
+      "note": "The cry from the cross is the first line of Psalm 22, the psalm John and Matthew already say was fulfilled at verse 18."
+    },
+    {
+      "id": "not-a-bone-broken",
+      "title": "A bone of him shall not be broken",
+      "tier": "named",
+      "theme": "passion",
+      "shadow": [
+        "Exod 12:46",
+        "Num 9:12",
+        "Ps 34:20"
+      ],
+      "substance": [
+        "John 19:33-36"
+      ],
+      "anchor": "John 19:36",
+      "note": "The soldiers break the thieves' legs and not his. John hears the Passover rule for the lamb and the psalm for the righteous man."
+    },
+    {
+      "id": "whom-they-pierced",
+      "title": "They shall look on him whom they pierced",
+      "tier": "named",
+      "theme": "passion",
+      "shadow": [
+        "Zech 12:10"
+      ],
+      "substance": [
+        "John 19:37",
+        "Rev 1:7"
+      ],
+      "anchor": "John 19:37",
+      "note": "The spear in the side, and John says another scripture saith. Revelation opens with the same verse for his return."
+    },
+    {
+      "id": "cursed-on-a-tree",
+      "title": "Cursed is every one that hangeth on a tree",
+      "tier": "applied",
+      "theme": "passion",
+      "shadow": [
+        "Deut 21:23"
+      ],
+      "substance": [
+        "Gal 3:13"
+      ],
+      "anchor": "Gal 3:13",
+      "note": "Paul takes the law's curse on the hanged man and says Christ was made that curse for us."
+    },
+    {
+      "id": "a-body-hast-thou-prepared",
+      "title": "Lo, I come to do thy will",
+      "tier": "applied",
+      "theme": "passion",
+      "shadow": [
+        "Ps 40:6-8"
+      ],
+      "substance": [
+        "Heb 10:5-10"
+      ],
+      "anchor": "Heb 10:5",
+      "note": "Hebrews puts the psalm in Christ's mouth at his coming into the world: sacrifice you did not want, a body you prepared."
+    },
+    {
+      "id": "new-covenant",
+      "title": "A new covenant",
+      "tier": "applied",
+      "theme": "passion",
+      "shadow": [
+        "Jer 31:31-34"
+      ],
+      "substance": [
+        "Luke 22:20",
+        "Heb 8:8-12",
+        "Heb 10:16-17"
+      ],
+      "anchor": "Heb 8:8",
+      "note": "Jesus names the cup the new testament in my blood. Hebrews quotes Jeremiah at length and says the first is now old."
+    },
+    {
+      "id": "not-see-corruption",
+      "title": "Thou wilt not leave my soul in hell",
+      "tier": "named",
+      "theme": "resurrection",
+      "shadow": [
+        "Ps 16:8-11"
+      ],
+      "substance": [
+        "Acts 2:25-32",
+        "Acts 13:35-37"
+      ],
+      "anchor": "Acts 2:31",
+      "note": "Peter says David's tomb is still with us, so David spoke of the resurrection of Christ. Paul says the same in Antioch."
+    },
+    {
+      "id": "this-day-begotten",
+      "title": "This day have I begotten thee",
+      "tier": "named",
+      "theme": "resurrection",
+      "shadow": [
+        "Ps 2:7"
+      ],
+      "substance": [
+        "Acts 13:33",
+        "Heb 1:5",
+        "Heb 5:5"
+      ],
+      "anchor": "Acts 13:33",
+      "note": "Paul says God fulfilled the second psalm in raising up Jesus. Hebrews quotes it twice, for his sonship and his priesthood."
+    },
+    {
+      "id": "sure-mercies-of-david",
+      "title": "The sure mercies of David",
+      "tier": "named",
+      "theme": "resurrection",
+      "shadow": [
+        "Isa 55:3"
+      ],
+      "substance": [
+        "Acts 13:34"
+      ],
+      "anchor": "Acts 13:34",
+      "note": "Raised, no more to return to corruption. Paul reads Isaiah's everlasting covenant as the risen Christ."
+    },
+    {
+      "id": "declare-thy-name",
+      "title": "I will declare thy name unto my brethren",
+      "tier": "applied",
+      "theme": "resurrection",
+      "shadow": [
+        "Ps 22:22",
+        "Isa 8:17-18"
+      ],
+      "substance": [
+        "Heb 2:11-13"
+      ],
+      "anchor": "Heb 2:12",
+      "note": "Hebrews lets the end of Psalm 22 speak after the cross: the forsaken one calling the saved his brethren."
+    },
+    {
+      "id": "ascended-on-high",
+      "title": "Thou hast ascended on high",
+      "tier": "applied",
+      "theme": "resurrection",
+      "shadow": [
+        "Ps 68:18"
+      ],
+      "substance": [
+        "Eph 4:8-10"
+      ],
+      "anchor": "Eph 4:8",
+      "note": "Paul reads the psalm's procession up the hill as the ascension, and the spoils as gifts given to the church."
+    },
+    {
+      "id": "spirit-on-all-flesh",
+      "title": "I will pour out my Spirit",
+      "tier": "named",
+      "theme": "resurrection",
+      "shadow": [
+        "Joel 2:28-32"
+      ],
+      "substance": [
+        "Acts 2:16-21",
+        "Acts 2:33"
+      ],
+      "anchor": "Acts 2:16",
+      "note": "Peter answers the crowd at Pentecost: this is that which was spoken by the prophet Joel. The exalted Jesus has poured out what you see and hear."
+    },
+    {
+      "id": "king-on-a-donkey",
+      "title": "Thy King cometh, riding upon an ass",
+      "tier": "named",
+      "theme": "reign",
+      "shadow": [
+        "Zech 9:9",
+        "Isa 62:11"
+      ],
+      "substance": [
+        "Matt 21:4-5",
+        "John 12:14-16"
+      ],
+      "anchor": "Matt 21:4",
+      "note": "Matthew says the whole arrangement of the colt fulfilled Zechariah. John adds that the disciples only understood afterward."
+    },
+    {
+      "id": "blessed-is-he-that-cometh",
+      "title": "Blessed is he that cometh",
+      "tier": "applied",
+      "theme": "reign",
+      "shadow": [
+        "Ps 118:25-26"
+      ],
+      "substance": [
+        "Matt 21:9",
+        "Matt 23:39",
+        "Luke 13:35",
+        "John 12:13"
+      ],
+      "anchor": "Matt 21:9",
+      "note": "The crowd shouts it with palm branches. Jesus has already told Jerusalem it will not see him again until it says these words."
+    },
+    {
+      "id": "out-of-the-mouth-of-babes",
+      "title": "Out of the mouth of babes",
+      "tier": "applied",
+      "theme": "reign",
+      "shadow": [
+        "Ps 8:2"
+      ],
+      "substance": [
+        "Matt 21:15-16"
+      ],
+      "anchor": "Matt 21:16",
+      "note": "Children shout hosanna in the temple, the priests object, and Jesus asks if they have never read the psalm."
+    },
+    {
+      "id": "sit-at-my-right-hand",
+      "title": "Sit thou at my right hand",
+      "tier": "named",
+      "theme": "reign",
+      "shadow": [
+        "Ps 110:1"
+      ],
+      "substance": [
+        "Matt 22:41-45",
+        "Acts 2:34-36",
+        "Heb 1:13",
+        "1Cor 15:25"
+      ],
+      "anchor": "Acts 2:34",
+      "note": "Jesus asks whose son the Christ is if David calls him Lord. Peter says David is not ascended, so the psalm is about Jesus, made both Lord and Christ."
+    },
+    {
+      "id": "priest-for-ever",
+      "title": "A priest for ever after the order of Melchizedek",
+      "tier": "applied",
+      "theme": "reign",
+      "shadow": [
+        "Ps 110:4"
+      ],
+      "substance": [
+        "Heb 5:6",
+        "Heb 7:17-21"
+      ],
+      "anchor": "Heb 7:17",
+      "note": "Hebrews builds its whole case for the heavenly priesthood on one line of Psalm 110, sworn with an oath."
+    },
+    {
+      "id": "all-things-under-his-feet",
+      "title": "All things under his feet",
+      "tier": "applied",
+      "theme": "reign",
+      "shadow": [
+        "Ps 8:4-6"
+      ],
+      "substance": [
+        "Heb 2:6-9",
+        "1Cor 15:27",
+        "Eph 1:22"
+      ],
+      "anchor": "Heb 2:8",
+      "note": "Hebrews says we do not yet see all things put under man, but we see Jesus. Paul reads the same psalm for the end of all rule."
+    },
+    {
+      "id": "thy-throne-o-god",
+      "title": "Thy throne, O God, is for ever",
+      "tier": "applied",
+      "theme": "reign",
+      "shadow": [
+        "Ps 45:6-7"
+      ],
+      "substance": [
+        "Heb 1:8-9"
+      ],
+      "anchor": "Heb 1:8",
+      "note": "Unto the Son he saith, Hebrews begins, and gives him the psalm that calls the king God and anoints him above his fellows."
+    },
+    {
+      "id": "foundation-of-the-earth",
+      "title": "Thou, Lord, hast laid the foundation",
+      "tier": "applied",
+      "theme": "reign",
+      "shadow": [
+        "Ps 102:25-27"
+      ],
+      "substance": [
+        "Heb 1:10-12"
+      ],
+      "anchor": "Heb 1:10",
+      "note": "Hebrews gives the Son the psalm addressed to the Creator: the heavens wax old, thou remainest."
+    },
+    {
+      "id": "let-all-the-angels-worship",
+      "title": "Let all the angels of God worship him",
+      "tier": "applied",
+      "theme": "reign",
+      "shadow": [
+        "Deut 32:43",
+        "Ps 97:7"
+      ],
+      "substance": [
+        "Heb 1:6"
+      ],
+      "anchor": "Heb 1:6",
+      "note": "When he brings the firstbegotten into the world, Hebrews says, the command to worship goes to the angels."
+    },
+    {
+      "id": "rod-of-iron",
+      "title": "Rule them with a rod of iron",
+      "tier": "applied",
+      "theme": "reign",
+      "shadow": [
+        "Ps 2:8-9"
+      ],
+      "substance": [
+        "Rev 2:26-27",
+        "Rev 12:5",
+        "Rev 19:15"
+      ],
+      "anchor": "Rev 19:15",
+      "note": "Revelation gives the second psalm's rod to the man child caught up to God and to the rider on the white horse."
+    },
+    {
+      "id": "son-of-man-in-the-clouds",
+      "title": "The Son of man coming in the clouds",
+      "tier": "applied",
+      "theme": "reign",
+      "shadow": [
+        "Dan 7:13-14"
+      ],
+      "substance": [
+        "Matt 24:30",
+        "Matt 26:64",
+        "Mark 14:62",
+        "Rev 1:7"
+      ],
+      "anchor": "Matt 26:64",
+      "note": "Under oath before Caiaphas, Jesus answers with Daniel: hereafter shall ye see the Son of man coming in the clouds of heaven."
+    },
+    {
+      "id": "tabernacle-of-david",
+      "title": "I will build again the tabernacle of David",
+      "tier": "applied",
+      "theme": "reign",
+      "shadow": [
+        "Amos 9:11-12"
+      ],
+      "substance": [
+        "Acts 15:14-18"
+      ],
+      "anchor": "Acts 15:16",
+      "note": "James settles the Gentile question with Amos: David's fallen tent rebuilt, so that the residue of men might seek the Lord."
+    }
+  ]
+}
