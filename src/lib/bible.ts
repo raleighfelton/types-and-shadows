@@ -28,22 +28,85 @@ export type VerseRef = { book: number; chapter: number; verse: number };
 /** Directed cross-reference: [toStart, toEnd, votes] in global verse indexes. */
 export type XRef = [number, number, number];
 
+/** How a translation's text may be used. Everything the site says about rights comes from this. */
+export type License = "public-domain" | "freely-shared" | "licensed";
+
+/** Terms a license may set on storage. None of the current translations limit it;
+ *  these exist so API-only translations can be added as metadata. */
+export type TranslationRules = {
+  offlineAllowed?: boolean;
+  cacheMaxDays?: number;
+  maxCachedVerses?: number;
+  providerCredit?: string;
+};
+
+export type TranslationInfo = {
+  id: string;
+  label?: string;
+  name: string;
+  note: string;
+  available: boolean;
+  license?: License;
+  /** The notice the rights holder asks for. */
+  copyright?: string;
+  /** Where the rights holder asks to be linked; the label beside quoted text links here. */
+  url?: string;
+  rules?: TranslationRules;
+};
+
 export const TRANSLATIONS = [
   { id: "KJV", name: "King James Version", note: "1769 · public domain", available: true },
   { id: "BSB", name: "Berean Standard Bible", note: "Modern · public domain", available: true },
   { id: "ASV", name: "American Standard Version", note: "1901 · public domain", available: true },
   { id: "YLT", name: "Young's Literal Translation", note: "1898 · word for word", available: true },
   { id: "Darby", name: "Darby Translation", note: "1890 · public domain", available: true },
-  { id: "NET", name: "NET Bible", note: "2019 · Biblical Studies Press, by permission", available: true },
+  {
+    id: "NET",
+    name: "NET Bible",
+    note: "2019 · Biblical Studies Press, by permission",
+    available: true,
+    license: "licensed",
+    copyright: "NET Bible® copyright ©1996, 2019 by Biblical Studies Press, L.L.C. All rights reserved. Used with permission.",
+    url: "https://netbible.org",
+  },
   { id: "NHEB", name: "New Heart English Bible", note: "Modern · public domain", available: true },
-  { id: "LEB", name: "Lexham English Bible", note: "2012 · Logos, free to share", available: true },
+  {
+    id: "LEB",
+    name: "Lexham English Bible",
+    note: "2012 · Logos, free to share",
+    available: true,
+    license: "freely-shared",
+    copyright: "Lexham English Bible © 2012 Logos Bible Software; Lexham is a registered trademark of Logos Bible Software.",
+    url: "https://lexhampress.com/LEB-License",
+  },
   { id: "Geneva1599", label: "Geneva", name: "Geneva Bible", note: "1599 · the Pilgrims' Bible", available: true },
   { id: "Webster", name: "Webster Bible", note: "1833 · public domain", available: true },
   { id: "Rotherham", name: "Rotherham's Emphasized Bible", note: "1902 · stress marked", available: true },
   { id: "BBE", name: "Bible in Basic English", note: "1949 · a thousand-word vocabulary", available: true },
   { id: "LSB", name: "Legacy Standard Bible", note: "Needs publisher permission", available: false },
   { id: "ESV", name: "English Standard Version", note: "Needs an API key", available: false },
-] as const;
+] as const satisfies readonly TranslationInfo[];
+
+export function translationInfo(id: string): TranslationInfo | undefined {
+  return (TRANSLATIONS as readonly TranslationInfo[]).find((t) => t.id === id);
+}
+
+/** "NET Bible, used by permission" or "KJV, public domain": for captions. */
+export function licenseNote(id: string): string {
+  const t = translationInfo(id);
+  if (!t) return `${id}, public domain`;
+  switch (t.license ?? "public-domain") {
+    case "licensed":
+      return `${t.name}, used by permission`;
+    case "freely-shared":
+      return `${t.name}, free to share`;
+    default:
+      return `${t.label ?? t.id}, public domain`;
+  }
+}
+
+/** Translations with a notice to show, in picker order. */
+export const CREDITED = (TRANSLATIONS as readonly TranslationInfo[]).filter((t) => t.copyright);
 
 /** Traditional sections of the canon. Acts and Revelation stand alone, so they're not listed. */
 export const SECTIONS: { name: string; short?: string; from: string; to: string }[] = [

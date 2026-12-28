@@ -1,7 +1,7 @@
 "use client";
 
 import { usePopover } from "@/lib/usePopover";
-import { TRANSLATIONS, type TranslationId } from "@/lib/bible";
+import { CREDITED, TRANSLATIONS, type TranslationId } from "@/lib/bible";
 
 /** The short name shown in the control: the id, unless a translation sets a label. */
 function shortLabel(id: TranslationId): string {
@@ -36,7 +36,7 @@ export default function TranslationPicker({
       {open && (
         <ul
           role="listbox"
-          className="popover absolute right-0 top-[calc(100%+8px)] z-30 w-72 py-2"
+          className="popover absolute right-0 top-[calc(100%+8px)] z-30 max-h-[min(80vh,calc(100dvh-5rem))] w-72 overflow-y-auto py-2"
         >
           {TRANSLATIONS.map((t) => (
             <li key={t.id}>
@@ -69,6 +69,27 @@ export default function TranslationPicker({
               </button>
             </li>
           ))}
+          <li className="mt-2 border-t border-parchment/10 px-4 pb-2 pt-3 text-[12px] italic leading-snug text-muted">
+            <span className="smallcaps block not-italic text-meta">About the text</span>
+            <p className="mt-1">
+              Most of these are in the public domain. The others are shared freely by their publishers or used with
+              their written permission. Types &amp; Shadows is free, has no ads or purchases, and never sends Scripture
+              text to AI services.
+            </p>
+            {CREDITED.map((t) => (
+              <p key={t.id} className="mt-1.5">
+                {t.copyright}
+                {t.url && (
+                  <>
+                    {" "}
+                    <a className="quiet-link" href={t.url} target="_blank" rel="noopener noreferrer">
+                      {new URL(t.url).host}
+                    </a>
+                  </>
+                )}
+              </p>
+            ))}
+          </li>
         </ul>
       )}
     </div>

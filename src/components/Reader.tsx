@@ -11,7 +11,7 @@ import {
   toIndex,
 } from "@/lib/bible";
 import { COLLECTIONS, type Entry, THEMES, entriesTouching } from "@/lib/typology";
-import { PassageSearch } from "./Controls";
+import { PassageSearch, TranslationMark } from "./Controls";
 import { VerseText, useVerses } from "./Passage";
 import ShareSheet from "./ShareSheet";
 
@@ -176,7 +176,7 @@ export default function Reader(p: Props) {
     p.onVersePage?.(idx);
   };
 
-  const nav = { prev, next, onExploreBook: () => p.onExploreBook(book), name: b.name, chapter, nt: b.nt };
+  const nav = { prev, next, onExploreBook: () => p.onExploreBook(book), name: b.name, chapter, nt: b.nt, translation };
 
   return (
     <div className="relative flex h-full min-h-0 flex-col">
@@ -227,6 +227,7 @@ export default function Reader(p: Props) {
           focus={focus}
           back={`${b.name} ${chapter}`}
           refLabel={formatRange(canon, focus, focus)}
+          translation={translation}
           text={text}
           first={first}
           map={p.verseMap}
@@ -243,6 +244,7 @@ export default function Reader(p: Props) {
 
 /** One verse on its own page, with where it reaches and its connections, over the chapter. */
 function VersePage(v: {
+  translation: TranslationId;
   open: boolean;
   /** The desktop side panel (wider, on the panel color, clear of its close button). */
   panel?: boolean;
@@ -277,6 +279,9 @@ function VersePage(v: {
         <blockquote className={`font-serif leading-normal text-parchment ${v.panel ? "text-[calc(21px*var(--read-scale))]" : "text-[calc(20px*var(--read-scale))]"}`}>
           {v.text && <VerseText text={v.text[n - 1]} />}
         </blockquote>
+        <p className="smallcaps mt-2 text-meta text-muted">
+          <TranslationMark id={v.translation} paren />
+        </p>
         <div className={v.panel ? "mb-6 mt-6" : "mb-4 mt-5"}>{v.map}</div>
         {v.panel && v.count !== null && v.count > 0 && (
           <h3 className="smallcaps mb-3 text-meta text-muted">
@@ -301,7 +306,7 @@ function VersePage(v: {
   );
 }
 
-type NavProps = { name: string; chapter: number; nt: boolean; prev: () => void; next: () => void; onExploreBook: () => void };
+type NavProps = { name: string; chapter: number; nt: boolean; translation: TranslationId; prev: () => void; next: () => void; onExploreBook: () => void };
 
 function ChapterArrows({ prev, next, large }: { prev: () => void; next: () => void; large?: boolean }) {
   const cls = `icon-btn ${large ? "is-lg" : ""}`;
@@ -321,7 +326,9 @@ function ReaderHeader(n: NavProps) {
   return (
     <header className="flex items-end justify-between gap-4 border-b border-parchment/10 pb-4 pl-7 pr-14 pt-6">
       <div>
-        <div className="smallcaps text-xs text-muted">{n.nt ? "New Testament" : "Old Testament"}</div>
+        <div className="smallcaps text-xs text-muted">
+          {n.nt ? "New Testament" : "Old Testament"} · <TranslationMark id={n.translation} />
+        </div>
         <h2 className="font-display text-[2.4rem] leading-none text-parchment">
           {n.name} <span className="text-gold">{n.chapter}</span>
         </h2>

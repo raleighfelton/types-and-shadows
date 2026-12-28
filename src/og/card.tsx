@@ -1,7 +1,7 @@
 // Share images: a type or a connection, as a card in three sizes.
 // Rendered by next/og (Satori): flexbox only, inline styles, every element
 // with more than one child needs display: flex.
-import { type Canon, type TranslationId, type XRef, formatRange, fromIndex } from "@/lib/bible";
+import { type Canon, type TranslationId, type XRef, formatRange, fromIndex, translationInfo } from "@/lib/bible";
 import { paper, reach as reachOf, spanColor } from "@/lib/palette";
 import { type PaletteColors, TEXT_MIX } from "@/lib/settingsConfig";
 import { FORMATS, type Format } from "@/lib/shareUrl";
@@ -11,6 +11,8 @@ import { type OgArcs, clip, passageText, readData } from "./data";
 
 type Side = { label?: string; ref: string; text: string };
 export type CardModel = {
+  /** Short name of the translation quoted, for the "(NET)" mark the license asks for. */
+  translation?: string;
   kicker: string;
   /** Theme color for the kicker and the highlighted arc. */
   color: string;
@@ -64,6 +66,7 @@ export async function typeCard(e: Entry, canon: Canon, translation: TranslationI
   // The link preview shows no passages, so it doesn't load them.
   const [left, right] = format === "wide" ? ["", ""] : await Promise.all([text(s.from, s.to), text(t.from, t.to)]);
   return {
+    translation: translationInfo(translation)?.label ?? translation,
     kicker: format === "wide" ? THEMES[e.theme].label : `${THEMES[e.theme].label} · ${tiersOf(e.collection)[e.tier].label}`,
     color: THEMES[e.theme].color,
     title: e.title,
@@ -87,6 +90,7 @@ export async function pairCard(
     passageText(canon, translation, from, to, origin).then((t) => clip(t, SCALE[format].chars));
   const [left, right] = format === "wide" ? ["", ""] : await Promise.all([text(a, a), text(b, bEnd)]);
   return {
+    translation: translationInfo(translation)?.label ?? translation,
     arcColor: (light: boolean) => spanColor(reachOf(a, b, canon.total), light),
     kicker: "Cross-reference",
     color: link,
@@ -241,7 +245,10 @@ export function Card({
           borderTop: `1px solid ${K.hairline}`,
         }}
       >
-        <div style={{ fontFamily: "Cormorant", fontStyle: "italic", fontSize: S.label * 0.9, color: P.fg }}>{SITE_NAME}</div>
+        <div style={{ display: "flex", alignItems: "baseline", gap: 14 }}>
+          <div style={{ fontFamily: "Cormorant", fontStyle: "italic", fontSize: S.label * 0.9, color: P.fg }}>{SITE_NAME}</div>
+          {model.translation && <div style={{ letterSpacing: 1 }}>{`(${model.translation})`}</div>}
+        </div>
         <div style={{ letterSpacing: 2 }}>{SITE_HOST.toUpperCase()}</div>
       </div>
     </div>

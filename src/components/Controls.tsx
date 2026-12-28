@@ -4,7 +4,7 @@
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { type Mode, VOTE_STEPS } from "@/lib/arcs";
-import { type Canon, parseQuery, toIndex } from "@/lib/bible";
+import { type Canon, parseQuery, toIndex, translationInfo, type TranslationId } from "@/lib/bible";
 import { APP_LIVE, AUTHOR_URL, SOURCE_URL } from "@/lib/site";
 import { useEscape } from "@/lib/usePopover";
 import InfoTip from "./InfoTip";
@@ -176,6 +176,19 @@ export function ZoomTrail({ name, onBack, size = "sm" }: { name: string; onBack:
 
 
 /** "Made by Raleigh", optionally with a link to the source. */
+/** The translation's short name beside quoted text, linked to the publisher when its license asks. */
+export function TranslationMark({ id, paren }: { id: TranslationId; paren?: boolean }) {
+  const t = translationInfo(id);
+  const label = paren ? `(${t?.label ?? id})` : (t?.label ?? id);
+  return t?.url ? (
+    <a className="quiet-link" href={t.url} target="_blank" rel="noopener noreferrer" title={t.name}>
+      {label}
+    </a>
+  ) : (
+    <>{label}</>
+  );
+}
+
 export function Credit({ withSource }: { withSource?: boolean }) {
   return (
     <>

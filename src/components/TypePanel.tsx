@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { Canon, TranslationId } from "@/lib/bible";
 import { type Collection, COLLECTIONS, type Entry, type ThemeId, THEMES, themesOf, tiersOf } from "@/lib/typology";
-import { Credit, Icon, Segmented } from "./Controls";
+import { Credit, Icon, Segmented, TranslationMark } from "./Controls";
 import Passage, { useQuote } from "./Passage";
 import ShareSheet from "./ShareSheet";
 
@@ -194,7 +194,9 @@ export function TypeIndex({
       <p className="font-display text-[1.65rem] leading-snug text-parchment">
         “{motto ?? "\u00a0"}”
       </p>
-      <p className="smallcaps mt-1 text-xs text-muted">{C.mottoRef} · {translation}</p>
+      <p className="smallcaps mt-1 text-xs text-muted">
+        {C.mottoRef} · <TranslationMark id={translation} />
+      </p>
 
       <p className="mt-6 text-[calc(16px*var(--read-scale))] leading-relaxed text-soft">{C.intro}</p>
       <dl className="mt-5 space-y-3">

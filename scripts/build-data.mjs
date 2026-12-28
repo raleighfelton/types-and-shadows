@@ -67,8 +67,16 @@ const texts = {};
 for (const t of [...TRANSLATIONS, ...DOWNLOADS]) {
   const file = join(CACHE, `${t}.json`);
   if (t === "NET") {
+    // Licensed to Types & Shadows, not to forks: the text comes from the
+    // private NET_SOURCE_URL, or from bible.org only when FETCH_NET=1 opts in.
     if (NET_SOURCE_URL) await download(NET_SOURCE_URL, file);
-    else if (!existsSync(file)) execFileSync("node", [join(ROOT, "scripts", "fetch-net.mjs")], { stdio: "inherit" });
+    else if (!existsSync(file)) {
+      if (process.env.FETCH_NET !== "1") {
+        console.warn("NET skipped: set NET_SOURCE_URL, or FETCH_NET=1 if you hold permission from Biblical Studies Press.");
+        continue;
+      }
+      execFileSync("node", [join(ROOT, "scripts", "fetch-net.mjs")], { stdio: "inherit" });
+    }
   } else await download(TEXT_URL(t), file);
   texts[t] = JSON.parse(readFileSync(file, "utf8")).books;
   if (texts[t].length !== 66) throw new Error(`${t}: expected 66 books`);
@@ -118,6 +126,7 @@ function fit(verses, want, strict, where) {
 
 const packs = {};
 for (const t of [...TRANSLATIONS, ...DOWNLOADS]) {
+  if (!texts[t]) continue;
   const strict = TRANSLATIONS.includes(t);
   const dir = join(OUT, "text", t);
   mkdirSync(dir, { recursive: true });

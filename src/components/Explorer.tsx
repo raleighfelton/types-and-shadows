@@ -22,7 +22,7 @@ import { useMediaQuery } from "@/lib/useMediaQuery";
 import ArcCanvas from "./ArcCanvas";
 import BookPicker from "./BookPicker";
 import BookView from "./BookView";
-import { AppButton, Credit, DownloadMapButton, ModeTabs, PassageSearch, VoteFilter } from "./Controls";
+import { AppButton, Credit, DownloadMapButton, ModeTabs, PassageSearch, VoteFilter, TranslationMark } from "./Controls";
 import AppSheet from "./AppSheet";
 import Welcome, { WELCOME_KEY } from "./Welcome";
 import PosterSheet from "./PosterSheet";
@@ -431,7 +431,9 @@ export default function Explorer() {
         {canon && book === null && !panel && (
           <p className="pointer-events-none absolute right-[3vw] top-24 hidden max-w-[19rem] text-right font-display text-[15px] italic leading-snug text-muted lg:block">
             “<RainbowVerse canon={canon} translation={translation} />”
-            <span className="smallcaps mt-1 block not-italic font-serif text-meta text-muted">Genesis 9:13</span>
+            <span className="smallcaps mt-1 block not-italic font-serif text-meta text-muted">
+              Genesis 9:13 · <TranslationMark id={translation} />
+            </span>
           </p>
         )}
         <p className="pointer-events-auto absolute bottom-4 right-[3vw] hidden text-meta italic text-muted md:block">

@@ -1,5 +1,7 @@
 "use client";
 
+import { licenseNote } from "@/lib/bible";
+
 import { track } from "@/lib/analytics";
 
 import { useEffect, useState } from "react";
@@ -112,7 +114,7 @@ export default function ShareSheet({
         </button>
       </div>
       <p className="text-meta italic text-muted">
-        Shared links show a preview with this connection. Scripture text: {translation} (public domain).
+        Shared links show a preview with this connection. Scripture text: {licenseNote(translation)}.
       </p>
     </Sheet>
   );
