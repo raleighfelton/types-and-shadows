@@ -35,7 +35,9 @@ async function chapter(bookName, c) {
   }
 }
 
-const clean = (t) => t.replace(/\[\[|\]\]/g, "").replace(/\s+/g, " ").trim();
+// The API wraps disputed passages in [[ ]] and marks speaker headings and
+// some OT quotations with <b>; neither belongs in the verse text.
+const clean = (t) => t.replace(/\[\[|\]\]/g, "").replace(/<\/?b>/g, "").replace(/\s+/g, " ").trim();
 const out = [];
 let done = 0;
 for (const b of books) {
