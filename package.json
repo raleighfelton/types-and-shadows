@@ -6,7 +6,8 @@
     "data": "node scripts/build-data.mjs",
     "verify": "node scripts/verify-typology.mjs",
     "dev": "node scripts/build-data.mjs --if-missing && next dev --port 3568",
-    "build": "node scripts/build-data.mjs && next build",
+    "build": "node scripts/build-data.mjs && next build && node scripts/check-licensed-text.mjs",
+    "check:licensed": "node scripts/check-licensed-text.mjs",
     "start": "next start --port 3568"
   },
   "dependencies": {

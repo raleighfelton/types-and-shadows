@@ -3,7 +3,8 @@ import { Atkinson_Hyperlegible_Next, Cormorant_Garamond, EB_Garamond, Literata }
 import { Analytics } from "@vercel/analytics/next";
 import AnalyticsInit from "@/components/AnalyticsInit";
 import { settingsScript } from "@/lib/settingsConfig";
-import { SITE_NAME, SITE_URL, TAGLINE } from "@/lib/site";
+import JsonLd from "@/components/pages/JsonLd";
+import { APP_STORE_URL, AUTHOR_URL, SITE_NAME, SITE_URL, TAGLINE } from "@/lib/site";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -41,7 +42,6 @@ const description = `${TAGLINE}. An interactive map of its types, shadows and cr
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: `${SITE_NAME} · ${TAGLINE}`,
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     url: SITE_URL,
@@ -64,6 +64,21 @@ export const viewport: Viewport = {
 };
 
 
+const siteLd = [
+  { "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: SITE_URL, description },
+  { "@context": "https://schema.org", "@type": "Person", name: "Raleigh Felton", url: AUTHOR_URL },
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: SITE_NAME,
+    applicationCategory: "ReferenceApplication",
+    operatingSystem: "iOS, iPadOS, Web",
+    url: SITE_URL,
+    installUrl: APP_STORE_URL,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  },
+];
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
@@ -76,6 +91,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         {children}
+        <JsonLd data={siteLd} />
         <Analytics />
         <AnalyticsInit />
       </body>

@@ -315,3 +315,13 @@ body {
     transition: none !important;
   }
 }
+
+/* Server-rendered front page: shows only if the app hasn't mounted after a moment. */
+.late {
+  animation: fade-in 320ms ease-out 700ms both;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}

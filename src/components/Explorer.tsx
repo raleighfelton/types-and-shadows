@@ -36,7 +36,8 @@ import { TypeEntry, TypeIndex } from "./TypePanel";
 
 type Panel = { kind: "reader"; at: number } | { kind: "entry"; i: number } | { kind: "prophecy"; i: number } | { kind: "index" } | null;
 
-export default function Explorer() {
+/** `fallback` is server-rendered content for the moment before the app mounts (and for crawlers that don't run scripts). */
+export default function Explorer({ fallback }: { fallback?: React.ReactNode }) {
   const [canon, setCanon] = useState<Canon | null>(null);
   const [arcs, setArcs] = useState<Int16Array | null>(null);
   const [mode, setMode] = useState<Mode>("types");
@@ -289,7 +290,7 @@ export default function Explorer() {
     />
   );
 
-  if (isMobile === null || (isMobile && !canon)) return <main className="h-dvh bg-ink" />;
+  if (isMobile === null || (isMobile && !canon)) return <main className="h-dvh overflow-y-auto bg-ink">{fallback}</main>;
   if (isMobile && canon) {
     return (
       <>

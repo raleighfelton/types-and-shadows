@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { cache } from "react";
 import { formatRange } from "@/lib/bible";
 import { SITE_NAME } from "@/lib/site";
+import { connectionFor } from "@/lib/connections";
 import { clip, loadCanonFrom } from "@/og/data";
 import { appHash, parseTarget } from "@/og/share";
 import type { Format } from "@/lib/shareUrl";
@@ -46,9 +47,12 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   const image = new URLSearchParams(q);
   image.set("f", "wide" satisfies Format);
   const images = [{ url: `/card?${image}`, width: 1200, height: 630, alt: title }];
+  // The page that should rank for this: the connection's own page, or the map.
+  const canonical = target.kind === "type" ? connectionFor(canon, target.entry.collection, target.entry.id)?.path ?? "/" : "/";
   return {
     title,
     description,
+    alternates: { canonical },
     openGraph: { title, description, images, type: "article", siteName: SITE_NAME },
     twitter: { card: "summary_large_image", title, description, images },
   };
