@@ -53,6 +53,8 @@ export const metadata: Metadata = {
   description,
   // Safari's banner for the iPhone app.
   itunes: { appId: "6831792356" },
+  // Google Search Console (the HTML file in public/ is the other proof).
+  verification: { google: "9rHlRviE1-p998G0E38MkosPrPPnEG2DtD8oVMQ8VNo" },
 };
 
 export const viewport: Viewport = {
